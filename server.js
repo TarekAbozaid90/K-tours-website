@@ -389,6 +389,69 @@ async function ensureSchema() {
     }
     await pool.query(`INSERT INTO app_settings (setting_key,setting_value) VALUES ('starter_gallery_seeded','true') ON CONFLICT (setting_key) DO UPDATE SET setting_value='true', updated_at=NOW()`);
   }
+
+  // Add the guide's supplied real tour photographs once. The image URLs are
+  // direct ImgBB image links supplied for this website revision.
+  const userGalleryCheck = await pool.query(`SELECT setting_value FROM app_settings WHERE setting_key='user_live_tours_gallery_seeded_2026'`);
+  if (userGalleryCheck.rows[0]?.setting_value !== 'true') {
+    const userGallery = [
+      ['Egypt Journey · 01', 'رحلات مصر · 01', 'Guest moments in Egypt', 'user-live-tours-01', 'https://i.ibb.co/4RzSjFjd/Live-Tours-1.jpg', -99],
+      ['Egypt Journey · 02', 'رحلات مصر · 02', 'Guest moments in Egypt', 'user-live-tours-02', 'https://i.ibb.co/sdfq2Tqn/Live-Tours-2.jpg', -98],
+      ['Egypt Journey · 03', 'رحلات مصر · 03', 'Guest moments in Egypt', 'user-live-tours-03', 'https://i.ibb.co/XrSx5xvJ/Live-Tours-3.jpg', -97],
+      ['Egypt Journey · 04', 'رحلات مصر · 04', 'Guest moments in Egypt', 'user-live-tours-04', 'https://i.ibb.co/gMq9byHN/Live-Tours-4.jpg', -96],
+      ['Egypt Journey · 05', 'رحلات مصر · 05', 'Guest moments in Egypt', 'user-live-tours-05', 'https://i.ibb.co/4ZG14G1W/Live-Tours-5.jpg', -95],
+      ['Egypt Journey · 06', 'رحلات مصر · 06', 'Guest moments in Egypt', 'user-live-tours-06', 'https://i.ibb.co/cc8JDMVn/Live-Tours-6.jpg', -94],
+      ['Egypt Journey · 07', 'رحلات مصر · 07', 'Guest moments in Egypt', 'user-live-tours-07', 'https://i.ibb.co/RT4THknn/Live-Tours-8.jpg', -93],
+      ['Egypt Journey · 08', 'رحلات مصر · 08', 'Guest moments in Egypt', 'user-live-tours-08', 'https://i.ibb.co/v4CLHjwD/Live-Tours-9.jpg', -92],
+      ['Egypt Journey · 09', 'رحلات مصر · 09', 'Guest moments in Egypt', 'user-live-tours-09', 'https://i.ibb.co/mrqXQzBv/Live-Tours-11.jpg', -91],
+      ['Egypt Journey · 10', 'رحلات مصر · 10', 'Guest moments in Egypt', 'user-live-tours-10', 'https://i.ibb.co/LDvV2xZs/Live-Tours-12.jpg', -90],
+      ['Egypt Journey · 11', 'رحلات مصر · 11', 'Guest moments in Egypt', 'user-live-tours-11', 'https://i.ibb.co/G3vBFKVr/Live-Tours-13.jpg', -89],
+      ['Egypt Journey · 12', 'رحلات مصر · 12', 'Guest moments in Egypt', 'user-live-tours-12', 'https://i.ibb.co/pByygZRn/Live-Tours-14.jpg', -88],
+      ['Egypt Journey · 13', 'رحلات مصر · 13', 'Guest moments in Egypt', 'user-live-tours-13', 'https://i.ibb.co/k6cKq4SV/Live-Tours-15.jpg', -87],
+      ['Egypt Journey · 14', 'رحلات مصر · 14', 'Guest moments in Egypt', 'user-live-tours-14', 'https://i.ibb.co/gLQbLpDN/Live-Tours-16.jpg', -86],
+      ['Egypt Journey · 15', 'رحلات مصر · 15', 'Guest moments in Egypt', 'user-live-tours-15', 'https://i.ibb.co/S41bzMKf/Live-Tours-17.jpg', -85],
+      ['Egypt Journey · 16', 'رحلات مصر · 16', 'Guest moments in Egypt', 'user-live-tours-16', 'https://i.ibb.co/jvTBLth9/Live-Tours-18.jpg', -84],
+      ['Egypt Journey · 17', 'رحلات مصر · 17', 'Guest moments in Egypt', 'user-live-tours-17', 'https://i.ibb.co/N2hJfJSk/Live-Tours-20.jpg', -83],
+      ['Egypt Journey · 18', 'رحلات مصر · 18', 'Guest moments in Egypt', 'user-live-tours-18', 'https://i.ibb.co/b4mLxfH/Live-Tours-21.jpg', -82],
+      ['Egypt Journey · 19', 'رحلات مصر · 19', 'Guest moments in Egypt', 'user-live-tours-19', 'https://i.ibb.co/LDZgyR43/Live-Tours-22.jpg', -81],
+      ['Egypt Journey · 20', 'رحلات مصر · 20', 'Guest moments in Egypt', 'user-live-tours-20', 'https://i.ibb.co/23gqC0S8/Live-Tours-23.jpg', -80],
+      ['Egypt Journey · 21', 'رحلات مصر · 21', 'Guest moments in Egypt', 'user-live-tours-21', 'https://i.ibb.co/bgpy0zwP/Live-Tours-24.jpg', -79],
+      ['Egypt Journey · 22', 'رحلات مصر · 22', 'Guest moments in Egypt', 'user-live-tours-22', 'https://i.ibb.co/wNjw2rmy/Live-Tours-25.jpg', -78],
+      ['Egypt Journey · 23', 'رحلات مصر · 23', 'Guest moments in Egypt', 'user-live-tours-23', 'https://i.ibb.co/1G37xMhP/Live-Tours-28.jpg', -77],
+      ['Egypt Journey · 24', 'رحلات مصر · 24', 'Guest moments in Egypt', 'user-live-tours-24', 'https://i.ibb.co/3YcLkTR1/Live-Tours-29.jpg', -76],
+      ['Egypt Journey · 25', 'رحلات مصر · 25', 'Guest moments in Egypt', 'user-live-tours-25', 'https://i.ibb.co/mVXMKyf1/Live-Tours-30.jpg', -75],
+      ['Egypt Journey · 26', 'رحلات مصر · 26', 'Guest moments in Egypt', 'user-live-tours-26', 'https://i.ibb.co/pBgb5VGS/Live-Tours-31.jpg', -74],
+      ['Egypt Journey · 27', 'رحلات مصر · 27', 'Guest moments in Egypt', 'user-live-tours-27', 'https://i.ibb.co/5W1cfR66/Live-Tours-32.jpg', -73],
+      ['Egypt Journey · 28', 'رحلات مصر · 28', 'Guest moments in Egypt', 'user-live-tours-28', 'https://i.ibb.co/Qvn1JVQy/Live-Tours-33.jpg', -72],
+      ['Egypt Journey · 29', 'رحلات مصر · 29', 'Guest moments in Egypt', 'user-live-tours-29', 'https://i.ibb.co/Cp4j7rXw/Live-Tours-34.jpg', -71],
+      ['Egypt Journey · 30', 'رحلات مصر · 30', 'Guest moments in Egypt', 'user-live-tours-30', 'https://i.ibb.co/pj3j3s08/Live-Tours-35.jpg', -70],
+      ['Egypt Journey · 31', 'رحلات مصر · 31', 'Guest moments in Egypt', 'user-live-tours-31', 'https://i.ibb.co/Fqbp0pTW/Live-Tours-36.jpg', -69],
+      ['Egypt Journey · 32', 'رحلات مصر · 32', 'Guest moments in Egypt', 'user-live-tours-32', 'https://i.ibb.co/QBtQX25/Live-Tours-37.jpg', -68],
+      ['Egypt Journey · 33', 'رحلات مصر · 33', 'Guest moments in Egypt', 'user-live-tours-33', 'https://i.ibb.co/KjY39hCy/Live-Tours-38.jpg', -67],
+      ['Egypt Journey · 34', 'رحلات مصر · 34', 'Guest moments in Egypt', 'user-live-tours-34', 'https://i.ibb.co/9kFY52s0/Live-Tours-39.jpg', -66],
+      ['Egypt Journey · 35', 'رحلات مصر · 35', 'Guest moments in Egypt', 'user-live-tours-35', 'https://i.ibb.co/9H89J1Kx/Live-Tours-40.jpg', -65],
+      ['Egypt Journey · 36', 'رحلات مصر · 36', 'Guest moments in Egypt', 'user-live-tours-36', 'https://i.ibb.co/99mNV6Kv/Live-Tours-41.jpg', -64],
+      ['Egypt Journey · 37', 'رحلات مصر · 37', 'Guest moments in Egypt', 'user-live-tours-37', 'https://i.ibb.co/Pvjm9GBJ/Live-Tours-43.jpg', -63],
+      ['Egypt Journey · 38', 'رحلات مصر · 38', 'Guest moments in Egypt', 'user-live-tours-38', 'https://i.ibb.co/q3hSbTsY/Live-Tours-44.jpg', -62],
+      ['Egypt Journey · 39', 'رحلات مصر · 39', 'Guest moments in Egypt', 'user-live-tours-39', 'https://i.ibb.co/ZpGjjbKm/Live-Tours-45.jpg', -61],
+      ['Egypt Journey · 40', 'رحلات مصر · 40', 'Guest moments in Egypt', 'user-live-tours-40', 'https://i.ibb.co/k29XphRn/Live-Tours-46.jpg', -60],
+      ['Egypt Journey · 41', 'رحلات مصر · 41', 'Guest moments in Egypt', 'user-live-tours-41', 'https://i.ibb.co/V04NBnrP/Live-Tours-47.jpg', -59],
+      ['Egypt Journey · 42', 'رحلات مصر · 42', 'Guest moments in Egypt', 'user-live-tours-42', 'https://i.ibb.co/Qvc3Q12Y/Live-Tours-48.jpg', -58],
+      ['Egypt Journey · 43', 'رحلات مصر · 43', 'Guest moments in Egypt', 'user-live-tours-43', 'https://i.ibb.co/jPvN69Qf/Live-Tours-49.jpg', -57],
+      ['Egypt Journey · 44', 'رحلات مصر · 44', 'Guest moments in Egypt', 'user-live-tours-44', 'https://i.ibb.co/ccsRbr1L/Live-Tours-50.jpg', -56],
+      ['Egypt Journey · 45', 'رحلات مصر · 45', 'Guest moments in Egypt', 'user-live-tours-45', 'https://i.ibb.co/q315c81g/Live-Tours-51.jpg', -55],
+      ['Egypt Journey · 46', 'رحلات مصر · 46', 'Guest moments in Egypt', 'user-live-tours-46', 'https://i.ibb.co/LhQ3pR2d/Live-Tours-52.jpg', -54],
+      ['Egypt Journey · 47', 'رحلات مصر · 47', 'Guest moments in Egypt', 'user-live-tours-47', 'https://i.ibb.co/FbJLcj80/Live-Tours-53.jpg', -53]
+    ];
+    for (const [title, titleAr, category, filename, sourceUrl, sortOrder] of userGallery) {
+      await pool.query(
+        `INSERT INTO gallery (title, title_ar, category, filename, visible, sort_order, source_url)
+         VALUES ($1,$2,$3,$4,TRUE,$5,$6) ON CONFLICT (filename) DO NOTHING`,
+        [title, titleAr, category, filename, sortOrder, sourceUrl]
+      );
+    }
+    await pool.query(`INSERT INTO app_settings (setting_key,setting_value) VALUES ('user_live_tours_gallery_seeded_2026','true') ON CONFLICT (setting_key) DO UPDATE SET setting_value='true', updated_at=NOW()`);
+  }
 }
 
 app.get('/api/health', async (req, res) => {
@@ -418,7 +481,7 @@ app.get('/api/public/gallery', async (req, res, next) => {
       SELECT g.id, g.title, g.title_ar, g.category, g.visible, g.sort_order, g.source_url, g.created_at
       FROM gallery g LEFT JOIN gallery_assets ga ON ga.gallery_id = g.id
       WHERE g.visible = TRUE AND (g.source_url IS NOT NULL OR ga.gallery_id IS NOT NULL)
-      ORDER BY g.sort_order ASC, g.created_at DESC LIMIT 30
+      ORDER BY g.sort_order ASC, g.created_at DESC LIMIT 100
     `);
     res.json({ gallery: rows.map(publicGallery) });
   } catch (error) { next(error); }

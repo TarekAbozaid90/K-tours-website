@@ -10,7 +10,7 @@ K-tours is a bilingual English / Egyptian Arabic tourism website with a private 
 - **GitHub:** stores source code and triggers Render deployment.
 - **IP geolocation:** after a visitor explicitly opts in, the server reads the client IP forwarded by Render/Cloudflare and asks `country.is`, `ipwho.is` and `ipapi.co` for approximate country and, when available, city/region. The IP is encrypted in the database; both providers are named in the privacy page.
 
-### Admin improvements – 23 November 2026
+### Website branding and gallery update – 1 December 2026\n\n- Replaced the site logo with the supplied golden Eye of Horus image.\n- Corrected the Arabic spelling to **محمد قطايف** in public copy and the privacy notice.\n- Added 47 supplied tour photographs to the database-managed gallery using direct ImgBB image links; they are seeded once and displayed ahead of the original starter gallery.\n- Increased the public gallery API limit to 100 items. Images remain hosted by ImgBB; the website stores their direct image URLs, not local image copies.\n\n### Admin improvements – 23 November 2026
 
 - Added Statistics dashboard for traffic, reviews and gallery data.
 - Migrated the original five homepage gallery tiles into the database-managed gallery, including English/Arabic titles.
