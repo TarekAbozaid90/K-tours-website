@@ -124,7 +124,9 @@
       ].join("\n");
       const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
       if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = waUrl;
-      if (feedback) feedback.textContent = lang === "ar" ? `تم حفظ طلبك بنجاح. رقم الطلب KT-${result.booking_id} ويمكنك متابعة التواصل عبر واتساب.` : `Your request was saved successfully (KT-${result.booking_id}). WhatsApp should now open in a new tab.`;
+      if (feedback) feedback.innerHTML = lang === "ar"
+        ? `تم حفظ طلبك بنجاح. رقم الطلب KT-${result.booking_id}. <a href="${safeText(waUrl)}" target="_blank" rel="noopener noreferrer">استكمل على واتساب ↗</a>`
+        : `Your request was saved successfully (KT-${result.booking_id}). <a href="${safeText(waUrl)}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a>`;
       form.reset();
     } catch (error) {
       if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
