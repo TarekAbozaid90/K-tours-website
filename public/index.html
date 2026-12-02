@@ -8,13 +8,18 @@
   <meta property="og:title" content="K-tours | Discover Egypt with Mohamed Kataif">
   <meta property="og:description" content="Private, thoughtful journeys through Egypt's history, culture and timeless places.">
   <meta property="og:type" content="website">
+  <link rel="canonical" href="https://k-tours.onrender.com/">
+  <meta property="og:url" content="https://k-tours.onrender.com/">
+  <meta property="og:image" content="https://k-tours.onrender.com/assets/gallery/group-tour-giza.jpg">
+  <meta name="robots" content="index,follow,max-image-preview:large">
   <title>K-tours | Discover Egypt with Mohamed Kataif</title>
-  <link rel="icon" href="assets/logo.png" type="image/png">
+  <link rel="icon" href="assets/logo.jpg" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/0/00/The_Great_Pyramid_of_Giza.jpg">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Mohamed Kataif","alternateName":["Mohamed Kataif","محمد قطايف"],"jobTitle":"Egypt Tour Guide","url":"https://k-tours.onrender.com/"}</script>
   <script src="config.js"></script>
   <script src="app.js" defer></script>
 </head>
@@ -22,7 +27,7 @@
   <div class="announcement"><span class="announcement-dot"></span><span data-i18n="announcement">Private guided experiences across Egypt · English & Chinese</span></div>
   <header class="site-header" id="top">
     <a class="brand" href="#home" aria-label="K-tours home">
-      <span class="brand-mark"><img src="assets/logo.png" alt="K-tours emblem"></span>
+      <span class="brand-mark"><img src="assets/logo.jpg" alt="K-tours emblem"></span>
       <span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span>
     </a>
     <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
@@ -31,7 +36,8 @@
       <a href="#experiences" data-i18n="navExperiences">Experiences</a>
       <a href="#destinations" data-i18n="navPlaces">Destinations</a>
       <a href="#gallery" data-i18n="navGallery">Gallery</a>
-      <a href="#reviews" data-i18n="navReviews">Reviews</a>
+      <a href="/tours">Tours</a>
+      <a href="/reviews" data-i18n="navReviews">Reviews</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
     </nav>
     <div class="header-actions">
@@ -82,7 +88,7 @@
         <div class="about-visual">
           <div class="about-frame">
             <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg" alt="Philae Temple on Agilkia Island in Aswan, Egypt" loading="lazy" decoding="async">
-            <div class="about-seal"><img src="assets/logo.png" alt="K-tours emblem"><span>MOHAMED<br>KATAIF</span></div>
+            <div class="about-seal"><img src="assets/logo.jpg" alt="K-tours emblem"><span>MOHAMED<br>KATAIF</span></div>
           </div>
           <div class="about-caption"><span class="caption-number">01</span><span data-i18n="aboutCaption">A PERSONAL CONNECTION TO EGYPT</span></div>
         </div>
@@ -167,38 +173,9 @@
       </div>
     </section>
 
-    <section class="section reviews-section" id="reviews">
-      <div class="page-wrap reviews-grid">
-        <div class="reviews-copy">
-          <div class="eyebrow"><span class="eyebrow-line"></span><span data-i18n="reviewsEyebrow">GUEST EXPERIENCES</span></div>
-          <h2 data-i18n="reviewsTitle">Your story is part<br>of <em>my journey.</em></h2>
-          <p data-i18n="reviewsIntro">Have you explored Egypt with me? Share a few words about your experience. You can also add photographs from your trip.</p>
-          <div class="review-trust"><span class="review-stars">★★★★★</span><span data-i18n="reviewTrustText">Every review is checked before it appears publicly.</span></div>
-          <div class="reviews-list" id="reviewsList"><div class="empty-reviews"><span>✳</span><strong data-i18n="reviewsEmptyTitle">Be the first to share your experience.</strong><small data-i18n="reviewsEmptyText">Guest reviews will appear here after approval.</small></div></div>
-        </div>
-        <form class="review-form" id="reviewForm">
-          <div class="form-topline"><span data-i18n="reviewFormEyebrow">LEAVE A REVIEW</span><span class="form-required" data-i18n="requiredFields">* Required fields</span></div>
-          <label for="reviewName" data-i18n="labelName">Your name *</label>
-          <input id="reviewName" name="name" type="text" maxlength="80" required placeholder="e.g. Alex M.">
-          <label for="reviewCountry" data-i18n="labelCountry">Country</label>
-          <input id="reviewCountry" name="country" type="text" maxlength="80" placeholder="e.g. United Kingdom">
-          <label data-i18n="labelRating">Your rating *</label>
-          <div class="rating-picker" id="ratingPicker" role="radiogroup" aria-label="Your rating">
-            <button type="button" data-rating="1" aria-label="1 star">☆</button><button type="button" data-rating="2" aria-label="2 stars">☆</button><button type="button" data-rating="3" aria-label="3 stars">☆</button><button type="button" data-rating="4" aria-label="4 stars">☆</button><button type="button" data-rating="5" aria-label="5 stars">☆</button>
-          </div>
-          <input type="hidden" id="reviewRating" name="rating" value="0">
-          <label for="reviewMessage" data-i18n="labelReview">Your experience *</label>
-          <textarea id="reviewMessage" name="message" rows="4" maxlength="1200" required placeholder="Tell future travellers what made your visit special..."></textarea>
-          <label class="upload-label" for="reviewPhotos"><span data-i18n="labelPhotos">Add photos (optional)</span><small data-i18n="photosHint">Up to 2 images · JPG, PNG or WebP · 3 MB each</small></label>
-          <input id="reviewPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple>
-          <div class="photo-previews" id="photoPreviews"></div>
-          <label class="consent-row"><input type="checkbox" id="reviewConsent" required><span data-i18n="reviewConsent">I agree that my review and selected photos may be published on this website.</span></label>
-          <button class="button button-gold button-full" type="submit"><span data-i18n="submitReview">Submit your review</span><span>↗</span></button>
-          <p class="form-feedback" id="reviewFeedback" role="status" aria-live="polite"></p>
-          <p class="privacy-note" data-i18n="reviewPrivacy">Your review is submitted for moderation. It will only be visible on the website after approval.</p>
-        </form>
-      </div>
-    </section>
+    <section class="section reviews-cta" aria-labelledby="reviewsCtaTitle">
+      <div class="page-wrap reviews-cta-inner"><div><div class="eyebrow"><span class="eyebrow-line"></span>GUEST EXPERIENCES</div><h2 id="reviewsCtaTitle">Real stories from<br><em>travellers in Egypt.</em></h2><p>Read guest experiences or share a few words about your journey with K-tours.</p></div><a class="button button-gold" href="/reviews">Read guest reviews ↗</a></div>
+    
 
     <section class="contact-section" id="contact">
       <div class="contact-art" aria-hidden="true"></div>
@@ -208,13 +185,18 @@
         <p data-i18n="contactIntro">Tell me when you're visiting, what you'd love to discover and how you like to travel. We'll take it from there.</p>
         <form class="contact-form" id="contactForm">
           <div class="contact-fields">
-            <label><span data-i18n="contactName">Your name</span><input type="text" name="name" required placeholder="Name"></label>
-            <label><span data-i18n="contactDate">Travel date / period</span><input type="text" name="date" placeholder="e.g. March 2027"></label>
-            <label><span data-i18n="contactInterests">What would you like to explore?</span><select name="interests"><option value="Ancient Egypt">Ancient Egypt</option><option value="Islamic & Coptic Cairo">Islamic & Coptic Cairo</option><option value="Museums & culture">Museums & culture</option><option value="Luxor & Aswan">Luxor & Aswan</option><option value="A tailor-made itinerary">A tailor-made itinerary</option></select></label>
-            <label><span data-i18n="contactLanguage">Preferred language</span><select name="language"><option>English</option><option>中文 / Chinese</option><option>Arabic</option></select></label>
+            <label><span>Your name *</span><input type="text" name="name" required maxlength="100" autocomplete="name" placeholder="Name"></label>
+            <label><span>Email address</span><input type="email" name="email" maxlength="180" autocomplete="email" placeholder="you@example.com"></label>
+            <label><span>WhatsApp / phone *</span><input type="tel" name="phone" maxlength="40" autocomplete="tel" placeholder="+44 ..."></label>
+            <label><span>Travel date / period</span><input type="text" name="date" maxlength="100" placeholder="e.g. March 2027"></label>
+            <label><span>Number of travellers</span><input type="number" name="travelers" min="1" max="30" value="2" required></label>
+            <label><span>What would you like to explore?</span><select name="interests"><option value="Ancient Egypt">Ancient Egypt</option><option value="Islamic Cairo">Islamic Cairo</option><option value="Coptic Cairo">Coptic Cairo</option><option value="Museums & culture">Museums & culture</option><option value="Luxor & Aswan">Luxor & Aswan</option><option value="Red Sea & Sinai">Red Sea & Sinai</option><option value="Alexandria">Alexandria</option><option value="Siwa & Western Desert">Siwa & Western Desert</option><option value="A tailor-made itinerary">A tailor-made itinerary</option></select></label>
+            <label><span>Preferred language</span><select name="language"><option>English</option><option>中文 / Chinese</option><option>Arabic</option></select></label>
           </div>
-          <label class="contact-message"><span data-i18n="contactMessage">A little more about your plans</span><textarea name="message" rows="2" placeholder="Travellers, interests, questions..."></textarea></label>
-          <button type="submit" class="button button-gold"><span data-i18n="contactSubmit">Send your enquiry on WhatsApp</span><span>↗</span></button>
+          <label class="contact-message"><span data-i18n="contactMessage">A little more about your plans</span><textarea name="message" rows="2" maxlength="1500" placeholder="Travellers, interests, questions..."></textarea></label>
+          <button type="submit" class="button button-gold"><span>Save request & continue to WhatsApp</span><span>↗</span></button>
+          <p class="form-feedback" id="contactFeedback" role="status" aria-live="polite"></p>
+          <p class="privacy-note">Your request is saved securely for follow-up. You can then continue the conversation on WhatsApp.</p>
         </form>
         <div class="contact-direct"><a href="mailto:mkataif@gmail.com">mkataif@gmail.com</a><span></span><a href="tel:+201009494068">+20 100 949 4068</a><span></span><small data-i18n="contactLocation">Cairo, Egypt</small></div>
       </div>
@@ -223,9 +205,9 @@
 
   <footer class="site-footer">
     <div class="page-wrap footer-main">
-      <a class="brand footer-brand" href="#home"><span class="brand-mark"><img src="assets/logo.png" alt="K-tours emblem"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a>
+      <a class="brand footer-brand" href="#home"><span class="brand-mark"><img src="assets/logo.jpg" alt="K-tours emblem"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a>
       <p data-i18n="footerText">Discover Egypt with curiosity. Leave with stories.</p>
-      <div class="footer-links"><a href="#about" data-i18n="navAbout">About</a><a href="#destinations" data-i18n="navPlaces">Destinations</a><a href="#reviews" data-i18n="navReviews">Reviews</a><a href="photo-credits.html">Photo credits</a><a href="privacy.html">Privacy & visitor data</a><a href="#" id="privacySettings">Privacy choices</a><a href="admin.html" class="admin-link">Admin</a></div>
+      <div class="footer-links"><a href="#about" data-i18n="navAbout">About</a><a href="#destinations" data-i18n="navPlaces">Destinations</a><a href="/reviews" data-i18n="navReviews">Reviews</a><a href="photo-credits.html">Photo credits</a><a href="privacy.html">Privacy & visitor data</a><a href="#" id="privacySettings">Privacy choices</a><a href="admin.html" class="admin-link">Admin</a></div>
     </div>
     <div class="page-wrap footer-bottom"><span>© <span id="year"></span> K-tours · Mohamed Kataif</span><span data-i18n="footerMade">Made for meaningful journeys through Egypt.</span><a href="#top" data-i18n="backTop">Back to top ↑</a></div>
   </footer>
