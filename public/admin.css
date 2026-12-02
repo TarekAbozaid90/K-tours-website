@@ -50,3 +50,12 @@
 .admin-tab{flex:0 0 auto}
 .visitor-table select{max-width:145px;background:#243129;border:1px solid #506054;color:#f1e8d7;padding:7px;font:inherit;font-size:10px}
 @media(max-width:600px){.tour-form-grid{grid-template-columns:1fr}.tour-admin-form,.tour-edit-form{padding:14px}.customer-edit-form{min-width:190px}}
+
+
+/* Match the refined brand in the private dashboard while retaining its dark green workspace */
+.admin-top{height:90px;background:#203027}
+.admin-top .brand{min-width:210px}
+.admin-top .brand-mark{width:94px;height:70px;flex-basis:94px}
+.admin-login{background:#35463d}
+.admin-panel,.stats-box{background:#2d3d34}
+@media(max-width:600px){.admin-top{height:78px}.admin-top .brand-mark{width:78px;height:58px;flex-basis:78px}}
