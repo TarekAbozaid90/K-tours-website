@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#17231e">
-  <title>K-tours · Admin</title><link rel="icon" href="assets/logo.png" type="image/png">
+  <title>K-tours · Admin</title><link rel="icon" href="assets/logo.jpg" type="image/jpeg">
   <link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="admin.css">
   <script src="admin.js" defer></script>
 </head>
 <body class="admin-body">
-  <header class="admin-top"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.png" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>CONTENT DASHBOARD</small></span></a><a class="admin-back" href="index.html">← View website</a></header>
+  <header class="admin-top"><a class="brand" href="index.html"><span class="brand-mark"><img src="assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>CONTENT DASHBOARD</small></span></a><a class="admin-back" href="index.html">← View website</a></header>
   <main class="admin-main page-wrap">
     <section class="admin-login" id="loginPanel">
       <span class="admin-kicker">PRIVATE AREA</span><h1>Welcome back.</h1>
@@ -25,8 +25,8 @@
     </section>
 
     <section class="admin-dashboard" id="dashboardPanel" hidden>
-      <div class="admin-heading"><div><span class="admin-kicker">K-TOURS / CONTENT</span><h1>Website dashboard</h1><p>Review guest submissions and manage the public photo gallery.</p></div><button id="signOut" class="admin-quiet">Sign out</button></div>
-      <div class="admin-tabs"><button class="admin-tab active" data-tab="stats">Statistics</button><button class="admin-tab" data-tab="reviews">Guest reviews <span id="pendingCount">0</span></button><button class="admin-tab" data-tab="gallery">Photo gallery</button><button class="admin-tab" data-tab="visitors">Visitor book</button></div>
+      <div class="admin-heading"><div><span class="admin-kicker">K-TOURS / CONTENT</span><h1>Website dashboard</h1><p>Manage bookings, customer records, tour pages, guest reviews and the photo gallery.</p></div><button id="signOut" class="admin-quiet">Sign out</button></div>
+      <div class="admin-tabs"><button class="admin-tab active" data-tab="stats">Statistics</button><button class="admin-tab" data-tab="bookings">Bookings <span id="newBookingsCount">0</span></button><button class="admin-tab" data-tab="customers">Customers</button><button class="admin-tab" data-tab="tours">Tours</button><button class="admin-tab" data-tab="reviews">Guest reviews <span id="pendingCount">0</span></button><button class="admin-tab" data-tab="gallery">Photo gallery</button><button class="admin-tab" data-tab="visitors">Visitor book</button></div>
       <section id="statsPanel" class="admin-panel"><div class="admin-panel-heading"><div><h2>Website statistics</h2><p>Live summary from the K-tours database.</p></div><button class="admin-quiet" id="refreshStats">Refresh ↻</button></div><div id="statsCards" class="stats-cards"><p class="admin-empty">Loading statistics…</p></div><div class="stats-lower">
           <article class="stats-box stats-wide"><h3>Visits · Last 7 days</h3><div id="statsDaily" class="stats-daily"><p class="admin-empty">Loading…</p></div></article>
           <article class="stats-box"><h3>Top visitor countries</h3><div id="statsCountries"><p class="admin-empty">Loading…</p></div></article>
@@ -36,6 +36,11 @@
           <article class="stats-box"><h3>Browsers</h3><div id="statsBrowsers"><p class="admin-empty">Loading…</p></div></article>
         </div></section>
       <section id="reviewsPanel" class="admin-panel" hidden><div class="admin-panel-heading"><h2>Reviews awaiting approval</h2><button class="admin-quiet" id="refreshReviews">Refresh ↻</button></div><div id="pendingReviews" class="admin-cards"><p class="admin-empty">Loading reviews…</p></div></section>
+      <section id="bookingsPanel" class="admin-panel" hidden><div class="admin-panel-heading"><div><h2>Tour requests & bookings</h2><p>New enquiries saved from your website. Update each request as you follow up.</p></div><button class="admin-quiet" id="refreshBookings">Refresh ↻</button></div><div id="bookingsTableWrap" class="visitor-table-wrap"><p class="admin-empty">Loading enquiries…</p></div></section>
+      <section id="customersPanel" class="admin-panel" hidden><div class="admin-panel-heading"><div><h2>Customer database</h2><p>One profile per visitor contact, linked to their enquiry history. Add private follow-up notes.</p></div><button class="admin-quiet" id="refreshCustomers">Refresh ↻</button></div><p id="customerFeedback" class="admin-feedback" role="status" aria-live="polite"></p><div id="customersTableWrap" class="visitor-table-wrap"><p class="admin-empty">Loading customers…</p></div></section>
+      <section id="toursPanel" class="admin-panel" hidden><div class="admin-panel-heading"><div><h2>Manage tour programmes</h2><p>Edit descriptions and search snippets. Published tours create indexable pages under /tours/.</p></div><button class="admin-quiet" id="refreshTours">Refresh ↻</button></div>
+        <form id="tourCreateForm" class="tour-admin-form"><h3>Add a tour</h3><div class="tour-form-grid"><label>URL slug<input name="slug" maxlength="100" required placeholder="giza-pyramids"></label><label>Title · English<input name="title" maxlength="140" required></label><label>Title · Arabic<input name="title_ar" maxlength="140"></label><label>Region<input name="region" maxlength="100"></label><label>Duration<input name="duration" maxlength="100" value="Custom itinerary"></label><label>Sort order<input name="sort_order" type="number" min="0" max="10000" value="10"></label></div><label>Short description<textarea name="short_description" maxlength="300" rows="2" required></textarea></label><label>Full description<textarea name="description" maxlength="6000" rows="4" required></textarea></label><div class="tour-form-grid"><label>SEO title<input name="meta_title" maxlength="180"></label><label>SEO description<textarea name="meta_description" maxlength="300" rows="2"></textarea></label></div><label class="gallery-visible"><input name="published" type="checkbox" checked> Publish page on website</label><button class="button button-gold" type="submit">Create tour page ↗</button><p id="tourFeedback" class="admin-feedback" role="status" aria-live="polite"></p></form><div id="toursList" class="admin-cards"><p class="admin-empty">Loading tours…</p></div>
+      </section>
       <section id="visitorsPanel" class="admin-panel" hidden>
         <div class="admin-panel-heading"><div><h2>Visitor book</h2><p>Only visits from people who accepted the visitor-data notice appear here. IP-derived location is approximate.</p></div><div class="visitor-admin-actions"><button class="admin-quiet" id="refreshVisitors">Refresh ↻</button><button class="admin-quiet" id="retryVisitorLocations">Retry missing countries</button><button class="admin-quiet admin-danger" id="clearVisitors">Clear visitor log</button></div></div>
         <div class="visitor-stats"><article><strong id="visitorTotal">0</strong><span>Recorded visits · last 30 days</span></article><article><strong id="visitorToday">0</strong><span>Recorded today</span></article><article><strong>30 days</strong><span>Automatic retention period</span></article></div>
