@@ -86,6 +86,16 @@
     loadPublicContent();
 
   const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const tourSlug = new URLSearchParams(location.search).get("tour");
+    const choices = {"giza-pyramids":"Ancient Egypt","luxor-aswan":"Luxor & Aswan","historic-cairo":"Islamic Cairo","coptic-cairo":"Coptic Cairo","egypt-museums":"Museums & culture","alexandria":"Alexandria","red-sea-sinai":"Red Sea & Sinai","siwa-western-desert":"Siwa & Western Desert"};
+    if (tourSlug && choices[tourSlug]) {
+      const select = contactForm.querySelector('[name="interests"]');
+      if (select) select.value = choices[tourSlug];
+      const message = contactForm.querySelector('[name="message"]');
+      if (message && !message.value) message.value = `I'm interested in the ${tourSlug.replace(/-/g,' ')} tour.`;
+    }
+  }
   contactForm?.addEventListener("submit", async e => {
     e.preventDefault();
     const form = e.currentTarget, data = new FormData(form);
