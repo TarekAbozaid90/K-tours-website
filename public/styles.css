@@ -73,3 +73,8 @@ body.lang-ar .visitor-consent{flex-direction:row-reverse;text-align:right}body.l
 .reviews-cta h2 em{color:#99794a}
 .reviews-cta p{color:#66685e;font-size:12px;line-height:1.8}
 @media(max-width:760px){.reviews-cta-inner{align-items:flex-start;flex-direction:column}}
+
+
+.brand-mark{background:#fff;border-color:rgba(207,171,103,.7);box-shadow:0 0 0 2px rgba(207,171,103,.09)}
+.brand-mark img{object-fit:contain;padding:1px}
+@media(min-width:901px){.main-nav{gap:19px}.main-nav a[data-i18n="navGallery"]{white-space:nowrap;font-size:10px}}

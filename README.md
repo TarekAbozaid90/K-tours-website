@@ -168,3 +168,12 @@ Published tours are server-rendered at `/tours` and `/tours/<slug>`. The server 
 - After deployment, test `/api/health`, submit a test enquiry, check the Bookings and Customers tabs, and open `/reviews`, `/tours`, `/robots.txt` and `/sitemap.xml`.
 
 The customer/contact information and tour enquiry details are private admin data. Do not expose the admin API or commit production secrets into the repository.
+
+
+## Moments & Memories photo journal
+
+The homepage no longer embeds the photo gallery. The navigation label is **Moments & Memories**, linking to `/moments`. The page reads the public gallery records from Neon, displays them in a responsive editorial grid and links every photograph to its own detail page at `/moments/:id`. The gallery is managed from the existing admin dashboard; newly published gallery entries are included automatically.
+
+The individual photo pages include their own canonical URL, Open Graph image, title/description and ImageObject structured data. Both the collection and the individual photo pages are included in `/sitemap.xml`.
+
+The Red Sea & Sinai destination card uses a sharper Ras Mohammed coral-reef photograph from Wikimedia Commons. Its creator and CC BY-SA 4.0 attribution are recorded in `public/photo-credits.html`. The latest supplied Eye of Horus image is used for the site logo.

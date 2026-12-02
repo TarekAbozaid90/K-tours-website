@@ -1029,8 +1029,8 @@ app.delete('/api/admin/visitors', requireAdmin, async (req, res, next) => {
 
 const PUBLIC_SITE_URL = String(process.env.PUBLIC_SITE_URL || 'https://k-tours.onrender.com').replace(/\/$/,'');
 function htmlEscape(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-function seoPageShell({title,description,url,body,schema}) {
-  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>${htmlEscape(title)}</title><meta name="description" content="${htmlEscape(description)}"><link rel="canonical" href="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:type" content="website"><meta property="og:title" content="${htmlEscape(title)}"><meta property="og:description" content="${htmlEscape(description)}"><meta property="og:url" content="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:image" content="${PUBLIC_SITE_URL}/assets/gallery/group-tour-giza.jpg"><link rel="icon" href="/assets/logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/seo-pages.css">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head><body><div class="announcement"><span class="announcement-dot"></span><span>Private guided experiences across Egypt · K-tours with Mohamed Kataif</span></div><header class="site-header"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><nav class="main-nav"><a href="/#about">About</a><a href="/tours">Tours</a><a href="/#gallery">Gallery</a><a href="/reviews">Reviews</a><a href="/#contact">Contact</a></nav><div class="header-actions"><a class="button button-gold button-small" href="/#contact">Plan your trip ↗</a></div></header><main>${body}</main><footer class="site-footer"><div class="page-wrap footer-main"><a class="brand footer-brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><p>Discover Egypt with curiosity. Leave with stories.</p><div class="footer-links"><a href="/">Home</a><a href="/tours">Tours</a><a href="/reviews">Guest reviews</a><a href="/privacy.html">Privacy</a></div></div><div class="page-wrap footer-bottom"><span>© ${new Date().getFullYear()} K-tours · Mohamed Kataif</span><a href="/#contact">Request a private tour ↗</a></div></footer></body></html>`;
+function seoPageShell({title,description,url,body,schema,image}) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>${htmlEscape(title)}</title><meta name="description" content="${htmlEscape(description)}"><link rel="canonical" href="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:type" content="website"><meta property="og:title" content="${htmlEscape(title)}"><meta property="og:description" content="${htmlEscape(description)}"><meta property="og:url" content="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:image" content="${htmlEscape(image || PUBLIC_SITE_URL + '/assets/gallery/group-tour-giza.jpg')}"><link rel="icon" href="/assets/logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/seo-pages.css">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head><body><div class="announcement"><span class="announcement-dot"></span><span>Private guided experiences across Egypt · K-tours with Mohamed Kataif</span></div><header class="site-header"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><nav class="main-nav"><a href="/#about">About</a><a href="/tours">Tours</a><a href="/moments">Moments &amp; Memories</a><a href="/reviews">Reviews</a><a href="/#contact">Contact</a></nav><div class="header-actions"><a class="button button-gold button-small" href="/#contact">Plan your trip ↗</a></div></header><main>${body}</main><footer class="site-footer"><div class="page-wrap footer-main"><a class="brand footer-brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><p>Discover Egypt with curiosity. Leave with stories.</p><div class="footer-links"><a href="/">Home</a><a href="/tours">Tours</a><a href="/moments">Moments &amp; Memories</a><a href="/reviews">Guest reviews</a><a href="/privacy.html">Privacy</a></div></div><div class="page-wrap footer-bottom"><span>© ${new Date().getFullYear()} K-tours · Mohamed Kataif</span><a href="/#contact">Request a private tour ↗</a></div></footer></body></html>`;
 }
 app.get('/robots.txt',(req,res)=>res.type('text/plain').send(`User-agent: *
 Allow: /
@@ -1039,7 +1039,64 @@ Disallow: /admin.html
 Disallow: /api/
 Sitemap: ${PUBLIC_SITE_URL}/sitemap.xml
 `));
-app.get('/sitemap.xml',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT slug,updated_at FROM tours WHERE published=TRUE ORDER BY sort_order');const urls=[['/',new Date().toISOString()],['/reviews',new Date().toISOString()],['/tours',new Date().toISOString()],...rows.map(r=>['/tours/'+r.slug,new Date(r.updated_at).toISOString()])];res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([loc,last])=>`<url><loc>${htmlEscape(PUBLIC_SITE_URL+loc)}</loc><lastmod>${last.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);}catch(error){next(error);}});
+app.get('/sitemap.xml',async(req,res,next)=>{try{
+  const [tours,moments]=await Promise.all([
+    pool.query('SELECT slug,updated_at FROM tours WHERE published=TRUE ORDER BY sort_order'),
+    pool.query('SELECT id,created_at FROM gallery WHERE visible=TRUE AND (source_url IS NOT NULL OR id IN (SELECT gallery_id FROM gallery_assets)) ORDER BY sort_order,created_at DESC')
+  ]);
+  const now=new Date().toISOString(), urls=[['/',now],['/reviews',now],['/tours',now],['/moments',now],
+    ...tours.rows.map(r=>['/tours/'+r.slug,new Date(r.updated_at).toISOString()]),
+    ...moments.rows.map(r=>['/moments/'+r.id,new Date(r.created_at).toISOString()])];
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([loc,last])=>`<url><loc>${htmlEscape(PUBLIC_SITE_URL+loc)}</loc><lastmod>${last.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);
+}catch(error){next(error);}});
+app.get('/moments',async(req,res,next)=>{try{
+  const {rows}=await pool.query(`SELECT id,title,title_ar,category,source_url,created_at FROM gallery
+    WHERE visible=TRUE AND (source_url IS NOT NULL OR id IN (SELECT gallery_id FROM gallery_assets))
+    ORDER BY sort_order ASC,created_at DESC LIMIT 100`);
+  const cards=rows.map((item,index)=>{
+    const imageUrl=item.source_url || `/media/gallery/${encodeURIComponent(item.id)}`;
+    const title=item.title || 'K-tours moment';
+    return `<a class="moment-tile moment-tile-${index%8}" href="/moments/${encodeURIComponent(item.id)}" aria-label="Open ${htmlEscape(title)} photo page">
+      <img src="${htmlEscape(imageUrl)}" alt="${htmlEscape(title)} in Egypt" loading="lazy" decoding="async">
+      <span class="moment-tile-shade"></span><span class="moment-tile-caption"><strong>${htmlEscape(title)}</strong><small>${htmlEscape(item.category||'K-tours memories')}</small></span>
+    </a>`;
+  }).join('');
+  const body=`<section class="section seo-hero moments-hero"><div class="page-wrap">
+    <nav class="seo-breadcrumb"><a href="/">Home</a> / Moments &amp; Memories</nav>
+    <div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>THE K-TOURS PHOTO JOURNAL</div>
+    <h1>Moments &amp; Memories<br><em>from Egypt.</em></h1>
+    <p class="moments-lead">A visual journal of places, people and the little details that make a journey unforgettable. Open any photograph to give that moment its own page.</p>
+    <div class="moments-grid" aria-label="Moments and memories photo gallery">${cards||'<div class="moments-empty"><span>✳</span><h2>The photo journal is growing.</h2><p>New moments from Egypt and K-tours journeys will appear here soon.</p></div>'}</div>
+    <a class="button button-gold moments-bottom-cta" href="/#contact">Plan your own Egypt story ↗</a>
+  </div></section>`;
+  const schema={'@context':'https://schema.org','@type':'CollectionPage',name:'Moments & Memories | K-tours',description:'A photo journal of Egypt and K-tours guest journeys.',url:PUBLIC_SITE_URL+'/moments',mainEntity:{'@type':'ImageGallery',name:'K-tours Moments & Memories',numberOfItems:rows.length}};
+  const firstImage=rows[0] ? (rows[0].source_url||`/media/gallery/${encodeURIComponent(rows[0].id)}`) : null;
+  res.send(seoPageShell({title:'Moments & Memories | K-tours with Mohamed Kataif',description:'Explore photographs of Egypt, its heritage, landscapes and memorable K-tours journeys with Mohamed Kataif.',url:'/moments',body,schema,image:firstImage?(new URL(firstImage,PUBLIC_SITE_URL)).href:undefined}));
+}catch(error){next(error);}});
+app.get('/moments/:id',async(req,res,next)=>{try{
+  const id=String(req.params.id);
+  if(!/^\d{1,12}$/.test(id)) return res.status(404).send('Photo not found.');
+  const {rows}=await pool.query(`SELECT id,title,title_ar,category,source_url,created_at FROM gallery
+    WHERE id=$1 AND visible=TRUE AND (source_url IS NOT NULL OR id IN (SELECT gallery_id FROM gallery_assets)) LIMIT 1`,[id]);
+  if(!rows.length) return res.status(404).send('Photo not found.');
+  const item=rows[0], imageUrl=item.source_url||`/media/gallery/${encodeURIComponent(item.id)}`;
+  const title=item.title||'K-tours moment', description=`A moment from ${title}, part of the K-tours photo journal in Egypt.`;
+  const body=`<section class="section seo-hero moment-detail-section"><div class="page-wrap">
+    <nav class="seo-breadcrumb"><a href="/">Home</a> / <a href="/moments">Moments &amp; Memories</a> / ${htmlEscape(title)}</nav>
+    <div class="moment-detail-layout"><figure class="moment-detail-photo"><img src="${htmlEscape(imageUrl)}" alt="${htmlEscape(title)} in Egypt" fetchpriority="high"></figure>
+      <div class="moment-detail-copy"><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>ONE MOMENT · ONE STORY</div>
+        <h1>${htmlEscape(title)}</h1>${item.title_ar?`<p class="moment-detail-ar" lang="ar" dir="rtl">${htmlEscape(item.title_ar)}</p>`:''}
+        <p class="moment-detail-category">${htmlEscape(item.category||'K-tours journey')}</p>
+        <p>${htmlEscape(description)}</p>
+        <p class="moment-detail-date">${new Date(item.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}</p>
+        <a class="button button-gold" href="/moments">← Back to Moments &amp; Memories</a>
+      </div>
+    </div></div></section>`;
+  const absoluteImage=new URL(imageUrl,PUBLIC_SITE_URL).href;
+  const schema={'@context':'https://schema.org','@type':'ImageObject',name:title,caption:description,contentUrl:absoluteImage,uploadDate:new Date(item.created_at).toISOString(),creator:{'@type':'Person',name:'Mohamed Kataif'}};
+  res.send(seoPageShell({title:`${title} | Moments & Memories · K-tours`,description,url:`/moments/${item.id}`,body,schema,image:absoluteImage}));
+}catch(error){next(error);}});
+
 app.get('/reviews',(req,res)=>res.sendFile(path.join(PUBLIC_DIR,'reviews.html')));
 app.get('/tours',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT slug,title,region,short_description,duration FROM tours WHERE published=TRUE ORDER BY sort_order,title');const cards=rows.map(t=>`<article class="seo-tour-card"><span>${htmlEscape(t.region)}</span><h2><a href="/tours/${encodeURIComponent(t.slug)}">${htmlEscape(t.title)}</a></h2><p>${htmlEscape(t.short_description)}</p><small>${htmlEscape(t.duration)}</small><a class="button button-gold" href="/tours/${encodeURIComponent(t.slug)}">Explore this tour ↗</a></article>`).join('');const body=`<section class="section seo-hero"><div class="page-wrap"><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>PRIVATE EGYPT TOURS</div><h1>Explore Egypt with<br><em>your own local guide.</em></h1><p>Choose a starting point for your journey. Every private itinerary can be adapted to your dates, interests and pace.</p><div class="seo-tour-grid">${cards||'<p>Tour programmes will be published soon.</p>'}</div><a class="button button-gold" href="/#contact">Request a tailor-made tour ↗</a></div></section>`;res.send(seoPageShell({title:'Private Egypt Tours | K-tours with Mohamed Kataif',description:'Explore private guided tours across Egypt: Giza, Cairo, Luxor, Aswan, Alexandria, the Red Sea, Sinai and Siwa.',url:'/tours',body,schema:{'@context':'https://schema.org','@type':'ItemList',name:'Private Egypt Tours',itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.title,url:PUBLIC_SITE_URL+'/tours/'+r.slug}))}}));}catch(error){next(error);}});
 app.get('/tours/:slug',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT * FROM tours WHERE slug=$1 AND published=TRUE LIMIT 1',[String(req.params.slug).slice(0,100)]);if(!rows.length)return res.status(404).send('Tour not found.');const t=rows[0];const body=`<section class="section seo-hero"><div class="page-wrap"><nav class="seo-breadcrumb"><a href="/">Home</a> / <a href="/tours">Tours</a> / ${htmlEscape(t.title)}</nav><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>${htmlEscape(t.region)}</div><h1>${htmlEscape(t.title)}</h1><p class="seo-lead">${htmlEscape(t.short_description)}</p><div class="seo-tour-content"><p>${htmlEscape(t.description).replace(/\n/g,'<br>')}</p><p><strong>Suggested duration:</strong> ${htmlEscape(t.duration)}</p></div><div class="seo-actions"><a class="button button-gold" href="/?tour=${encodeURIComponent(t.slug)}#contact">Request this tour ↗</a><a class="text-link" href="/tours">Explore other tours</a></div><p class="seo-personal">All itineraries are discussed personally and confirmed after availability, route and service details are agreed.</p></div></section>`;const schema={'@context':'https://schema.org','@type':'TouristTrip',name:t.title,description:t.short_description,touristType:'Private guided tour',provider:{'@type':'Person',name:'Mohamed Kataif',url:PUBLIC_SITE_URL}};res.send(seoPageShell({title:t.meta_title||t.title,description:t.meta_description||t.short_description,url:'/tours/'+t.slug,body,schema}));}catch(error){next(error);}});
