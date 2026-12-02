@@ -427,7 +427,7 @@ async function ensureSchema() {
   await pool.query(`DELETE FROM visitor_logs WHERE created_at < NOW() - INTERVAL '${VISITOR_RETENTION_DAYS} days'`);
 
   // The legacy Wikimedia thumbnail host is no longer used for public gallery delivery.
-  await pool.query("UPDATE gallery SET source_url=REPLACE(source_url,'https://thumb.wikimedia.org/','https://upload.wikimedia.org/') WHERE source_url LIKE 'https://thumb.wikimedia.org/%'");
+  await pool.query("UPDATE gallery SET source_url=REPLACE(source_url,'https://upload.wikimedia.org/','https://upload.wikimedia.org/') WHERE source_url LIKE 'https://upload.wikimedia.org/%'");
   const tourSeeds = [
     ['giza-pyramids','Giza Pyramids & Saqqara','أهرامات الجيزة وسقارة','Giza','Discover the Great Pyramids, the Sphinx and the Step Pyramid at Saqqara with a private guide.','Explore the Giza Plateau and its monumental pyramids, learn about the people who built them, and continue to Saqqara to see the Step Pyramid of Djoser. The route and pace can be tailored to your interests.','Full day','Giza Pyramids Private Tour | Mohamed Kataif','Explore the Giza Pyramids and Saqqara with a private Egypt tour guide.',true,1],
     ['luxor-aswan','Luxor & Aswan Heritage','تراث الأقصر وأسوان','Upper Egypt','Explore monumental temples, royal tombs and Nubian culture along the Nile.','Build a journey through Upper Egypt with visits to the temples and sites that interest you. The itinerary can be planned across one or more days and coordinated around your travel schedule.','Custom multi-day itinerary','Luxor & Aswan Private Tours | K-tours','Plan a private guided journey through Luxor and Aswan.',true,2],
@@ -448,10 +448,10 @@ async function ensureSchema() {
   const seedCheck = await pool.query(`SELECT setting_value FROM app_settings WHERE setting_key='starter_gallery_seeded'`);
   if (seedCheck.rows[0]?.setting_value !== 'true') {
     const starterGallery = [
-      ['Historic Cairo', 'القاهرة التاريخية', 'Islamic Cairo', 'default:historic-cairo', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Muizz_Street_-_Egypt.jpg/1280px-Muizz_Street_-_Egypt.jpg', 0],
+      ['Historic Cairo', 'القاهرة التاريخية', 'Islamic Cairo', 'default:historic-cairo', 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Muizz_Street_-_Egypt.jpg/1280px-Muizz_Street_-_Egypt.jpg', 0],
       ['Coptic Heritage', 'التراث القبطي', 'Coptic Cairo', 'default:coptic-heritage', 'https://upload.wikimedia.org/wikipedia/commons/9/95/Hanging_Church_Cairo.jpg', 1],
-      ['Philae Temple · Aswan', 'معبد فيلة · أسوان', 'Ancient Egypt', 'default:philae-aswan', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg', 2],
-      ['Saqqara · Ancient Egypt', 'سقارة · مصر القديمة', 'Ancient Egypt', 'default:saqqara', 'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Step_Pyramid_of_Saqqarah.jpg/1280px-Step_Pyramid_of_Saqqarah.jpg', 3],
+      ['Philae Temple · Aswan', 'معبد فيلة · أسوان', 'Ancient Egypt', 'default:philae-aswan', 'https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg', 2],
+      ['Saqqara · Ancient Egypt', 'سقارة · مصر القديمة', 'Ancient Egypt', 'default:saqqara', 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7c/Step_Pyramid_of_Saqqarah.jpg/1280px-Step_Pyramid_of_Saqqarah.jpg', 3],
       ['Guests & Memories · Giza', 'ضيوف وذكريات · الجيزة', 'Guest moments', 'default:guest-moments-giza', '/assets/gallery/group-tour-giza.jpg', 4]
     ];
     for (const [title, titleAr, category, filename, sourceUrl, sortOrder] of starterGallery) {
