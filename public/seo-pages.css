@@ -79,3 +79,19 @@
 @media(max-width:900px){.moments-grid{grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:66px}.moments-cta-wrap{grid-template-columns:1fr .8fr;gap:34px}.moment-detail-layout{grid-template-columns:1fr}.moment-detail-copy{max-width:720px}}
 @media(max-width:600px){.moments-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:125px;gap:9px}.moment-tile,.moment-tile:nth-child(n){grid-column:span 1;grid-row:span 2}.moment-tile:nth-child(8n+1){grid-column:span 2;grid-row:span 3}.moment-tile-caption{left:12px;right:12px;bottom:11px}.moment-tile-caption strong{font-size:15px}.moments-cta-wrap{grid-template-columns:1fr;gap:24px}.moments-cta-side{padding-left:20px}.moment-detail-section{padding-top:25px}.moment-detail-photo{padding:4px}}
 @media(min-width:901px){.main-nav{gap:19px}.main-nav a[data-i18n="navGallery"]{white-space:nowrap;font-size:10px}}
+
+
+/* Light-surface refinement for photo journal and server-rendered tour pages */
+.seo-hero{background:#f6f2e8}
+.seo-tour-card{background:#fcfaf4;border-color:rgba(120,94,48,.24)}
+.seo-tour-card>span,.seo-tour-card>small{color:#70572f}
+.seo-tour-card p{color:#5d5c53}
+.seo-breadcrumb{color:#5f5d53}
+.seo-breadcrumb a,.seo-actions .text-link{color:#72572f}
+.seo-personal{color:#625d51!important}
+.reviews-cta,.moments-cta-section{background:#f0ebdf}
+.reviews-cta p,.moments-cta-copy p,.moments-cta-side p{color:#5f5d53}
+.moment-detail-category{color:#765b32!important}
+.moment-detail-date{color:#625d51!important}
+.moments-empty{background:#f5f1e8;color:#27352e}
+.moments-empty p{color:#625d51}
