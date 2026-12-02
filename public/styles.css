@@ -126,3 +126,8 @@ body{background:var(--cream);color:var(--text)}
   .main-nav{top:68px}
   .footer-brand .brand-mark{width:68px;height:51px;flex-basis:68px}
 }
+
+
+/* Softer limestone surfaces for the homepage's two invitation sections */
+.moments-cta-section,.reviews-cta{background:#f0ebdf}
+.moments-cta-copy p,.moments-cta-side p,.reviews-cta p{color:#5f5d53}
