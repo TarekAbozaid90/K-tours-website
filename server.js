@@ -1075,7 +1075,7 @@ app.get('/moments',async(req,res,next)=>{try{
 }catch(error){next(error);}});
 app.get('/moments/:id',async(req,res,next)=>{try{
   const id=String(req.params.id);
-  if(!/^\\d{1,12}$/.test(id)) return res.status(404).send('Photo not found.');
+  if(!/^\d{1,12}$/.test(id)) return res.status(404).send('Photo not found.');
   const {rows}=await pool.query(`SELECT id,title,title_ar,category,source_url,created_at FROM gallery
     WHERE id=$1 AND visible=TRUE AND (source_url IS NOT NULL OR id IN (SELECT gallery_id FROM gallery_assets)) LIMIT 1`,[id]);
   if(!rows.length) return res.status(404).send('Photo not found.');
