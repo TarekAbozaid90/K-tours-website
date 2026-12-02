@@ -10,18 +10,18 @@
       placesEyebrow:"PLACES THAT STAY WITH YOU",placesTitle:"A country of many<br><em>worlds to discover.</em>",placesIntro:"Explore a few of the journeys we can build together. Every itinerary is flexible and can be tailored to your interests, time and travel style.",tagAncient:"ANCIENT WONDERS",tagPharaohs:"LAND OF THE PHARAOHS",tagIslamic:"ISLAMIC HERITAGE",tagCoptic:"COPTIC HERITAGE",tagMuseums:"MUSEUMS & ART",tagCulture:"CULTURE & NATURE",tagNature:"NATURE & ADVENTURE",tagOasis:"WESTERN DESERT",placeOasis:"Siwa & Western Desert",placeOasisText:"Salt lakes, palm groves, desert landscapes and oasis traditions.",placeGiza:"Giza & Saqqara",placeGizaText:"The pyramids, the Sphinx and the origins of monumental Egypt.",placeLuxor:"Luxor & Aswan",placeLuxorText:"Monumental temples, royal tombs and the timeless Nile.",placeIslamic:"Historic Cairo",placeIslamicText:"Al-Muizz Street, great mosques, markets and old-city lanes.",placeCoptic:"Coptic Cairo",placeCopticText:"A remarkable district of churches, history and heritage.",placeMuseums:"Museums of Egypt",placeMuseumsText:"From the Grand Egyptian Museum to regional collections.",placeCulture:"Alexandria & beyond",placeCultureText:"Mediterranean stories, Nubian traditions and more.",placeNature:"Red Sea & Sinai",placeNatureText:"Coral coastlines, sea life, desert scenery and mountain landscapes.",officialLabel:"OFFICIAL EGYPT TRAVEL & HERITAGE RESOURCES",placesFootnote:"These are starting points, not fixed packages. Tell me what interests you and we'll shape the route together.",quote:"The best way to understand a place is to listen to the stories it has been carrying for centuries.",
       galleryEyebrow:"A VISUAL JOURNEY",galleryTitle:"Moments from<br><em>the journey.</em>",galleryIntro:"A real glimpse of Egypt and the people who explored it with K-tours. More guest photographs can be added from the private dashboard.",galleryNote:"REAL PLACES · REAL GUEST MOMENTS",galleryCaption1:"Historic Cairo",galleryCaption2:"Coptic Heritage",galleryCaption3:"Philae Temple · Aswan",galleryCaption4:"Saqqara · Ancient Egypt",galleryCaption5:"Guests & Memories · Giza",galleryAdminHint:"Once the site is connected to its gallery dashboard, you can add, organize and remove photos without editing the website code.",
       reviewsEyebrow:"GUEST EXPERIENCES",reviewsTitle:"Your story is part<br>of <em>my journey.</em>",reviewsIntro:"Have you explored Egypt with me? Share a few words about your experience. You can also add photographs from your trip.",reviewTrustText:"Every review is checked before it appears publicly.",reviewsEmptyTitle:"Be the first to share your experience.",reviewsEmptyText:"Guest reviews will appear here after approval.",reviewFormEyebrow:"LEAVE A REVIEW",requiredFields:"* Required fields",labelName:"Your name *",labelCountry:"Country",labelRating:"Your rating *",labelReview:"Your experience *",labelPhotos:"Add photos (optional)",photosHint:"Up to 2 images · JPG, PNG or WebP · 3 MB each",submitReview:"Submit your review",reviewPrivacy:"Your review is submitted for moderation. It will only be visible on the website after approval.",reviewConsent:"I agree that my review and selected photos may be published on this website.",
-      contactEyebrow:"LET'S MAKE IT PERSONAL",contactTitle:"Your Egypt story<br><em>starts with a conversation.</em>",contactIntro:"Tell me when you're visiting, what you'd love to discover and how you like to travel. We'll take it from there.",contactName:"Your name",contactDate:"Travel date / period",contactInterests:"What would you like to explore?",contactLanguage:"Preferred language",contactMessage:"A little more about your plans",contactSubmit:"Send your enquiry on WhatsApp",contactLocation:"Cairo, Egypt",footerText:"Discover Egypt with curiosity. Leave with stories.",footerMade:"Made for meaningful journeys through Egypt.",backTop:"Back to top ↑",
+      contactEyebrow:"LET'S MAKE IT PERSONAL",contactTitle:"Your Egypt story<br><em>starts with a conversation.</em>",contactIntro:"Tell me when you're visiting, what you'd love to discover and how you like to travel. We'll take it from there.",contactName:"Your name *",contactEmail:"Email address",contactPhone:"WhatsApp / phone *",contactTravelers:"Number of travellers",contactDate:"Travel date / period",contactInterests:"What would you like to explore?",contactLanguage:"Preferred language",contactMessage:"A little more about your plans",contactSubmit:"Save request & continue to WhatsApp",contactLocation:"Cairo, Egypt",footerText:"Discover Egypt with curiosity. Leave with stories.",footerMade:"Made for meaningful journeys through Egypt.",backTop:"Back to top ↑",
       localSaved:"Could not connect to the K-tours server. Please try again later.",sentForApproval:"Thank you! Your review has been sent for approval.",ratingRequired:"Please choose a star rating.",reviewError:"Something went wrong. Please try again or contact me on WhatsApp.",photosLimit:"Please choose no more than 2 photos, up to 3 MB each.",photoType:"Please upload JPG, PNG or WebP images only.",
     },
     ar: {
       announcement:"رحلات خاصة في أنحاء مصر · الإنجليزية والصينية",navAbout:"عنّي",navExperiences:"التجارب",navPlaces:"الوجهات",navGallery:"معرض الصور",navReviews:"آراء العملاء",navContact:"تواصل معي",navCta:"خطط رحلتك",
-      heroEyebrow:"جولات سياحية خاصة · مصر",heroTitle:"مصر مش مجرد وجهة سياحية.<br><em>دي حكاية تستاهل تتعاش.</em>",heroText:"اكتشف الأماكن والناس والحكايات اللي ورا تراث مصر الاستثنائي مع محمد كتيف — مرشدك المحلي لتجربة أعمق وأقرب لروح البلد.",heroPrimary:"خطط لجولتك الخاصة",heroSecondary:"اكتشف التجارب",trustYears:"سنوات من الخبرة",trustLanguages:"اللغات: الإنجليزية والصينية",trustPrivate:"اهتمام شخصي",heroSide:"تاريخ · ثقافة · تواصل",scroll:"انزل واكتشف",stripLabel:"أسلوب K-TOURS",stripText:"خلّي تجربتك أبعد من الكتب والأدلة السياحية. اكتشف طبقات التاريخ والتقاليد الحية والحكايات اللي بتربطهم ببعض.",
-      aboutEyebrow:"تعرّف على مرشدك",aboutTitle:"الحكاية مهمة<br>زي <em>المكان بالظبط.</em>",aboutLead:"أنا محمد سعيد كتيف، المعروف باسم محمد كتيف. بساعد الزوار من كل أنحاء العالم يكتشفوا مصر بفهم واهتمام ومعرفة حقيقية من قلب البلد.",aboutBody:"معايا بكالوريوس إرشاد سياحي من جامعة حلوان وخبرة أكتر من عشر سنين في مجال السياحة، وبقدّم التراث الفرعوني والإسلامي والقبطي والثقافي بطريقة تناسب اهتماماتك وإيقاع رحلتك.",aboutCaption:"علاقة شخصية بتاريخ مصر",credentialEducation:"خريج إرشاد سياحي",credentialEducationSub:"كلية السياحة وإدارة الفنادق · جامعة حلوان",credentialExperience:"مرشد سياحي ومترجم بخبرة",credentialExperienceSub:"جولات خاصة، زوار من جنسيات مختلفة وعملاء VIP ودبلوماسيون",credentialLanguages:"الإنجليزية والصينية",credentialLanguagesSub:"تواصل مهني مع الزوار من مختلف أنحاء العالم",aboutLink:"يلا نخطط حكايتك في مصر",
+      heroEyebrow:"جولات سياحية خاصة · مصر",heroTitle:"مصر مش مجرد وجهة سياحية.<br><em>دي حكاية تستاهل تتعاش.</em>",heroText:"اكتشف الأماكن والناس والحكايات اللي ورا تراث مصر الاستثنائي مع محمد قطايف — مرشدك المحلي لتجربة أعمق وأقرب لروح البلد.",heroPrimary:"خطط لجولتك الخاصة",heroSecondary:"اكتشف التجارب",trustYears:"سنوات من الخبرة",trustLanguages:"اللغات: الإنجليزية والصينية",trustPrivate:"اهتمام شخصي",heroSide:"تاريخ · ثقافة · تواصل",scroll:"انزل واكتشف",stripLabel:"أسلوب K-TOURS",stripText:"خلّي تجربتك أبعد من الكتب والأدلة السياحية. اكتشف طبقات التاريخ والتقاليد الحية والحكايات اللي بتربطهم ببعض.",
+      aboutEyebrow:"تعرّف على مرشدك",aboutTitle:"الحكاية مهمة<br>زي <em>المكان بالظبط.</em>",aboutLead:"أنا محمد سعيد قطايف، المعروف باسم محمد قطايف. بساعد الزوار من كل أنحاء العالم يكتشفوا مصر بفهم واهتمام ومعرفة حقيقية من قلب البلد.",aboutBody:"معايا بكالوريوس إرشاد سياحي من جامعة حلوان وخبرة أكتر من عشر سنين في مجال السياحة، وبقدّم التراث الفرعوني والإسلامي والقبطي والثقافي بطريقة تناسب اهتماماتك وإيقاع رحلتك.",aboutCaption:"علاقة شخصية بتاريخ مصر",credentialEducation:"خريج إرشاد سياحي",credentialEducationSub:"كلية السياحة وإدارة الفنادق · جامعة حلوان",credentialExperience:"مرشد سياحي ومترجم بخبرة",credentialExperienceSub:"جولات خاصة، زوار من جنسيات مختلفة وعملاء VIP ودبلوماسيون",credentialLanguages:"الإنجليزية والصينية",credentialLanguagesSub:"تواصل مهني مع الزوار من مختلف أنحاء العالم",aboutLink:"يلا نخطط حكايتك في مصر",
       experienceEyebrow:"اكتشف مصر بطريقتك",experienceTitle:"اختار الرحلة.<br><em>وأنا أحكيلك الحكاية.</em>",experienceIntro:"من أشهر المعالم الأثرية لحد الأماكن الهادية المليانة تفاصيل، نقدر نصمم يوم على حسب الحاجات اللي تهمك.",expAncient:"مصر القديمة",expAncientText:"الأهرامات والمعابد والمقابر وعالم الفراعنة.",expIslamic:"القاهرة الإسلامية",expIslamicText:"المساجد والشوارع التاريخية وفنون القاهرة القديمة.",expCoptic:"القاهرة القبطية",expCopticText:"الكنائس والمعالم الروحية وحكايات قرون من التاريخ.",expMuseums:"المتاحف والمقتنيات",expMuseumsText:"اكتشف القطع والتفاصيل اللي بتخلّي التاريخ ملموس.",expCulture:"الثقافة والنيل",expCultureText:"الحياة المحلية والحرف التقليدية ومشاهد النيل وحكايات الأقاليم.",expNature:"البحر الأحمر والطبيعة",expNatureText:"شواطئ مميزة وصحاري وجبال وواحات مصر.",
       placesEyebrow:"أماكن بتفضل في الذاكرة",placesTitle:"بلد مليانة عوالم<br><em>مختلفة تستكشفها.</em>",placesIntro:"دي مجموعة من الرحلات اللي نقدر نبنيها سوا. كل برنامج مرن وممكن يتظبط حسب اهتماماتك ووقتك وطريقة سفرك.",tagAncient:"عجائب العالم القديم",tagPharaohs:"أرض الفراعنة",tagIslamic:"التراث الإسلامي",tagCoptic:"التراث القبطي",tagMuseums:"متاحف وفنون",tagCulture:"ثقافة وطبيعة",tagNature:"طبيعة ومغامرات",tagOasis:"الصحراء الغربية",placeOasis:"واحة سيوة والصحراء الغربية",placeOasisText:"بحيرات الملح وبساتين النخيل والمناظر الصحراوية وتقاليد الواحات.",placeGiza:"الجيزة وسقارة",placeGizaText:"الأهرامات وأبو الهول وبدايات العمارة المصرية الضخمة.",placeLuxor:"الأقصر وأسوان",placeLuxorText:"معابد عظيمة ومقابر ملوك والنيل الخالد.",placeIslamic:"القاهرة التاريخية",placeIslamicText:"شارع المعز والمساجد الكبيرة والأسواق والحارات القديمة.",placeCoptic:"القاهرة القبطية",placeCopticText:"منطقة مميزة من الكنائس والتاريخ والتراث.",placeMuseums:"متاحف مصر",placeMuseumsText:"من المتحف المصري الكبير لمجموعات المتاحف في المحافظات.",placeCulture:"الإسكندرية وما حولها",placeCultureText:"حكايات البحر المتوسط والتقاليد النوبية وتجارب تانية كتير.",placeNature:"البحر الأحمر وسيناء والواحات",placeNatureText:"شواطئ وشعاب مرجانية وصحاري وجبال وثقافة الواحات.",officialLabel:"مصادر رسمية للسياحة والتراث في مصر",placesFootnote:"دي مجرد نقاط بداية مش برامج ثابتة. احكيلي إيه اللي يهمك ونصمم خط السير سوا.",quote:"أحسن طريقة تفهم بيها المكان إنك تسمع الحكايات اللي شايلها من مئات السنين.",
       galleryEyebrow:"رحلة بالصور",galleryTitle:"لحظات من<br><em>رحلتك في مصر.</em>",galleryIntro:"دي لمحات حقيقية من مصر ومن الضيوف اللي عاشوا التجربة مع K-tours. وتقدر تضيف صور جديدة من لوحة الإدارة.",galleryNote:"أماكن حقيقية · ذكريات حقيقية",galleryCaption1:"القاهرة التاريخية",galleryCaption2:"التراث القبطي",galleryCaption3:"معبد فيلة · أسوان",galleryCaption4:"سقارة · مصر القديمة",galleryCaption5:"ضيوف وذكريات · الجيزة",galleryAdminHint:"بعد ربط الموقع بلوحة إدارة المعرض، هتقدر تضيف الصور وترتبها وتحذفها من غير ما تعدّل كود الموقع.",
       reviewsEyebrow:"تجارب الزوار",reviewsTitle:"حكايتك جزء<br>من <em>رحلتي.</em>",reviewsIntro:"هل زرت مصر معايا؟ شاركنا رأيك في التجربة. وتقدر كمان تضيف صور من رحلتك.",reviewTrustText:"كل التقييمات بتتراجع قبل ظهورها للعامة.",reviewsEmptyTitle:"كن أول من يشارك تجربته.",reviewsEmptyText:"آراء العملاء هتظهر هنا بعد الموافقة عليها.",reviewFormEyebrow:"اكتب تقييمك",requiredFields:"* خانات مطلوبة",labelName:"اسمك *",labelCountry:"البلد",labelRating:"تقييمك *",labelReview:"احكيلنا عن تجربتك *",labelPhotos:"أضف صور (اختياري)",photosHint:"حتى صورتين · JPG أو PNG أو WebP · بحد أقصى 3 ميجا للصورة",submitReview:"إرسال التقييم",reviewPrivacy:"تقييمك هيتبعت للمراجعة، ومش هيظهر على الموقع إلا بعد الموافقة عليه.",reviewConsent:"أوافق على نشر تقييمي والصور اللي اخترت إضافتها على الموقع.",
-      contactEyebrow:"خلّي الرحلة على مزاجك",contactTitle:"حكايتك في مصر<br><em>بتبدأ بمحادثة.</em>",contactIntro:"قولّي هتزور مصر إمتى، وإيه الأماكن اللي نفسك تكتشفها، وبتحب تسافر إزاي. ومن هنا نبدأ نرتب التفاصيل.",contactName:"اسمك",contactDate:"ميعاد أو فترة الزيارة",contactInterests:"تحب تستكشف إيه؟",contactLanguage:"اللغة المفضلة",contactMessage:"تفاصيل أكتر عن خططك",contactSubmit:"ابعت استفسارك على واتساب",contactLocation:"القاهرة، مصر",footerText:"اكتشف مصر بفضول، وارجع منها بحكايات.",footerMade:"رحلات بمعنى وتجارب حقيقية في مصر.",backTop:"العودة للأعلى ↑",
+      contactEyebrow:"خلّي الرحلة على مزاجك",contactTitle:"حكايتك في مصر<br><em>بتبدأ بمحادثة.</em>",contactIntro:"قولّي هتزور مصر إمتى، وإيه الأماكن اللي نفسك تكتشفها، وبتحب تسافر إزاي. ومن هنا نبدأ نرتب التفاصيل.",contactName:"اسمك *",contactEmail:"البريد الإلكتروني",contactPhone:"رقم واتساب / الهاتف *",contactTravelers:"عدد المسافرين",contactDate:"ميعاد أو فترة الزيارة",contactInterests:"تحب تستكشف إيه؟",contactLanguage:"اللغة المفضلة",contactMessage:"تفاصيل أكتر عن خططك",contactSubmit:"احفظ الطلب وكمل على واتساب",contactLocation:"القاهرة، مصر",footerText:"اكتشف مصر بفضول، وارجع منها بحكايات.",footerMade:"رحلات بمعنى وتجارب حقيقية في مصر.",backTop:"العودة للأعلى ↑",
       localSaved:"تعذر الاتصال بسيرفر K-tours. حاول مرة تانية بعد شوية.",sentForApproval:"شكرًا ليك! تم إرسال تقييمك للمراجعة.",ratingRequired:"من فضلك اختار عدد النجوم.",reviewError:"حصلت مشكلة. حاول تاني أو تواصل معايا على واتساب.",photosLimit:"من فضلك اختار صورتين بحد أقصى، وكل صورة 3 ميجا أو أقل.",photoType:"ارفع صور JPG أو PNG أو WebP فقط."
     }
   };
@@ -55,31 +55,8 @@
   }));
 
   const galleryGrid = document.getElementById("galleryGrid");
-  const reviewsList = document.getElementById("reviewsList");
-  const reviewForm = document.getElementById("reviewForm");
-  const reviewFeedback = document.getElementById("reviewFeedback");
-  const selectedFilesInput = document.getElementById("reviewPhotos");
-  let chosenRating = 0;
-  let selectedFiles = [];
 
   const safeText = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const dateLabel = value => {
-    try { return new Date(value).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { year:"numeric", month:"short" }); }
-    catch { return ""; }
-  };
-  const renderReviews = (items) => {
-    if (!items?.length) {
-      reviewsList.innerHTML = `<div class="empty-reviews"><span>✳</span><strong>${safeText(translations[lang].reviewsEmptyTitle)}</strong><small>${safeText(translations[lang].reviewsEmptyText)}</small></div>`;
-      return;
-    }
-    reviewsList.innerHTML = items.map(item => `
-      <article class="review-item">
-        <div class="review-item-head"><strong>${safeText(item.name)}</strong><span class="stars">${"★".repeat(Number(item.rating) || 0)}${"☆".repeat(5-(Number(item.rating)||0))}</span></div>
-        <p>${safeText(item.message)}</p>
-        <small>${safeText(item.country || "")} ${item.created_at ? "· " + dateLabel(item.created_at) : ""}</small>
-        ${(item.photo_urls || []).length ? `<div class="review-item-photos">${item.photo_urls.map(url => `<img src="${safeText(url)}" alt="Guest trip photograph" loading="lazy">`).join("")}</div>` : ""}
-      </article>`).join("");
-  };
   const renderGallery = (items) => {
     // Once the admin-managed gallery is available, it becomes the single source
     // of truth for both the original starter photographs and later uploads.
@@ -99,84 +76,72 @@
     }).join("");
   };
   const loadPublicContent = async () => {
-    const [reviewsResult, galleryResult] = await Promise.allSettled([
-      fetch("/api/public/reviews", { headers:{"Accept":"application/json"} }).then(async r => { if (!r.ok) throw new Error("Could not load reviews"); return r.json(); }),
-      fetch("/api/public/gallery", { headers:{"Accept":"application/json"} }).then(async r => { if (!r.ok) throw new Error("Could not load gallery"); return r.json(); })
-    ]);
-    if (reviewsResult.status === "fulfilled") renderReviews(reviewsResult.value.reviews || []);
-    if (galleryResult.status === "fulfilled") renderGallery(galleryResult.value.gallery || []);
-  };
-  loadPublicContent();
-
-  document.querySelectorAll(".rating-picker button").forEach(btn => btn.addEventListener("click", () => {
-    chosenRating = Number(btn.dataset.rating);
-    document.getElementById("reviewRating").value = chosenRating;
-    document.querySelectorAll(".rating-picker button").forEach(star => {
-      const active = Number(star.dataset.rating) <= chosenRating;
-      star.classList.toggle("selected", active);
-      star.textContent = active ? "★" : "☆";
-      star.setAttribute("aria-checked", String(Number(star.dataset.rating) === chosenRating));
-    });
-  }));
-
-  selectedFilesInput.addEventListener("change", () => {
-    const files = [...selectedFilesInput.files];
-    if (files.length > 2 || files.some(f => f.size > 3 * 1024 * 1024)) {
-      reviewFeedback.textContent = translations[lang].photosLimit;
-      selectedFilesInput.value = ""; selectedFiles = []; document.getElementById("photoPreviews").innerHTML = ""; return;
-    }
-    if (files.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type))) {
-      reviewFeedback.textContent = translations[lang].photoType;
-      selectedFilesInput.value = ""; selectedFiles = []; document.getElementById("photoPreviews").innerHTML = ""; return;
-    }
-    selectedFiles = files;
-    document.getElementById("photoPreviews").innerHTML = "";
-    files.forEach(file => {
-      const img = document.createElement("img"); img.alt = "Selected guest photo preview";
-      const reader = new FileReader(); reader.onload = e => img.src = e.target.result; reader.readAsDataURL(file);
-      document.getElementById("photoPreviews").appendChild(img);
-    });
-    reviewFeedback.textContent = "";
-  });
-
-  reviewForm.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!chosenRating) { reviewFeedback.textContent = translations[lang].ratingRequired; return; }
-    const formData = new FormData(reviewForm);
-    const payload = new FormData();
-    payload.set("name", String(formData.get("name") || "").trim());
-    payload.set("country", String(formData.get("country") || "").trim());
-    payload.set("rating", String(chosenRating));
-    payload.set("message", String(formData.get("message") || "").trim());
-    selectedFiles.forEach(file => payload.append("photos", file, file.name));
-    const submit = reviewForm.querySelector("button[type=submit]");
-    submit.disabled = true; submit.style.opacity = ".6";
-    reviewFeedback.textContent = "";
     try {
-      const response = await fetch("/api/public/reviews", { method:"POST", body:payload, headers:{"Accept":"application/json"} });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Review submission failed.");
-      reviewFeedback.textContent = translations[lang].sentForApproval;
-      reviewForm.reset(); chosenRating = 0; selectedFiles = [];
-      document.querySelectorAll(".rating-picker button").forEach(star => { star.textContent="☆"; star.classList.remove("selected"); });
-      document.getElementById("photoPreviews").innerHTML = "";
-    } catch (err) {
-      console.error(err); reviewFeedback.textContent = translations[lang].reviewError;
-    } finally { submit.disabled = false; submit.style.opacity = "1"; }
-  });
+      const response = await fetch("/api/public/gallery", { headers:{"Accept":"application/json"} });
+      if (!response.ok) throw new Error("Could not load gallery");
+      const result = await response.json();
+      renderGallery(result.gallery || []);
+    } catch (error) { console.warn("Public gallery could not be loaded.", error); }
+  };
+    loadPublicContent();
 
-  document.getElementById("contactForm").addEventListener("submit", e => {
+  const contactForm = document.getElementById("contactForm");
+  if (contactForm) {
+    const tourSlug = new URLSearchParams(location.search).get("tour");
+    const choices = {"giza-pyramids":"Ancient Egypt","luxor-aswan":"Luxor & Aswan","historic-cairo":"Islamic Cairo","coptic-cairo":"Coptic Cairo","egypt-museums":"Museums & culture","alexandria":"Alexandria","red-sea-sinai":"Red Sea & Sinai","siwa-western-desert":"Siwa & Western Desert"};
+    if (tourSlug && choices[tourSlug]) {
+      const select = contactForm.querySelector('[name="interests"]');
+      if (select) select.value = choices[tourSlug];
+      const message = contactForm.querySelector('[name="message"]');
+      if (message && !message.value) message.value = `I'm interested in the ${tourSlug.replace(/-/g,' ')} tour.`;
+    }
+  }
+  contactForm?.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const msg = [
-      "Hello Mohamed, I'd like to plan a tour with K-tours.",
-      `Name: ${d.get("name")}`,
-      `Travel date / period: ${d.get("date") || "Flexible"}`,
-      `Interests: ${d.get("interests")}`,
-      `Preferred language: ${d.get("language")}`,
-      `More details: ${d.get("message") || "Not specified"}`
-    ].join("\n");
-    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const form = e.currentTarget, data = new FormData(form);
+    const feedback = document.getElementById("contactFeedback");
+    const submit = form.querySelector('button[type="submit"]');
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (!phone && !email) { if (feedback) feedback.textContent = lang === "ar" ? "أدخل رقم هاتف أو بريد إلكتروني للتواصل." : "Please provide a phone number or email address."; return; }
+    const request = {
+      name, email, phone,
+      travel_period: String(data.get("date") || "").trim(),
+      travelers: Number(data.get("travelers") || 1),
+      interests: String(data.get("interests") || "").trim(),
+      preferred_language: String(data.get("language") || "English").trim(),
+      message: String(data.get("message") || "").trim()
+    };
+    submit.disabled = true;
+    if (feedback) feedback.textContent = lang === "ar" ? "جارٍ حفظ طلبك..." : "Saving your request...";
+    const whatsappTab = window.open("about:blank", "_blank");
+    try {
+      const response = await fetch("/api/public/bookings", {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(request)});
+      const result = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(result.error || "Could not save your enquiry.");
+      const message = [
+        "Hello Mohamed, I have submitted a tour enquiry on K-tours.",
+        `Request reference: KT-${result.booking_id}`,
+        `Name: ${request.name}`,
+        `Email: ${request.email || "Not provided"}`,
+        `Phone / WhatsApp: ${request.phone || "Not provided"}`,
+        `Travel date / period: ${request.travel_period || "Flexible"}`,
+        `Travellers: ${request.travelers}`,
+        `Interests: ${request.interests}`,
+        `Preferred language: ${request.preferred_language}`,
+        `Details: ${request.message || "Not specified"}`
+      ].join("\n");
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = waUrl;
+      if (feedback) feedback.innerHTML = lang === "ar"
+        ? `تم حفظ طلبك بنجاح. رقم الطلب KT-${result.booking_id}. <a href="${safeText(waUrl)}" target="_blank" rel="noopener noreferrer">استكمل على واتساب ↗</a>`
+        : `Your request was saved successfully (KT-${result.booking_id}). <a href="${safeText(waUrl)}" target="_blank" rel="noopener noreferrer">Continue on WhatsApp ↗</a>`;
+      form.reset();
+    } catch (error) {
+      if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
+      if (feedback) feedback.textContent = error.message || (lang === "ar" ? "تعذر حفظ الطلب. حاول مرة أخرى." : "Could not save your request. Please try again.");
+    } finally { submit.disabled = false; }
   });
 
 

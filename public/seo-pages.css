@@ -1,0 +1,32 @@
+/* SEO landing pages and the independent reviews archive */
+.seo-hero{background:var(--cream);color:var(--ink);padding:clamp(60px,8vw,108px) 0}
+.seo-hero h1{font:500 clamp(38px,6vw,68px)/1.08 var(--serif);letter-spacing:-.03em;max-width:900px;margin:24px 0}
+.seo-hero h1 em{color:#947442;font-style:italic}
+.seo-hero> .page-wrap>p{max-width:760px;color:#5e6258;font-size:15px;line-height:1.9}
+.seo-tour-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:40px 0}
+.seo-tour-card{padding:25px;background:#fffaf0;border:1px solid rgba(120,94,48,.2);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.seo-tour-card>span,.seo-tour-card>small{font-size:10px;letter-spacing:.08em;color:#8e754e;text-transform:uppercase}
+.seo-tour-card h2{font:500 25px/1.2 var(--serif);margin:0}
+.seo-tour-card h2 a{color:var(--ink);text-decoration:none}
+.seo-tour-card p{font-size:12px;color:#64675e;line-height:1.8;margin:0 0 4px}
+.seo-tour-card .button{margin-top:auto}
+.seo-breadcrumb{font-size:11px;color:#6c6c60;margin-bottom:36px}
+.seo-breadcrumb a,.seo-actions .text-link{color:#82653a}
+.seo-lead{font-size:17px!important}
+.seo-tour-content{max-width:760px;color:#50574f;font-size:14px;line-height:2;margin:32px 0}
+.seo-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
+.seo-personal{font-size:11px!important;color:#77776e!important;margin-top:26px}
+.reviews-page-section{min-height:70vh}
+.reviews-page-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:clamp(30px,6vw,80px);align-items:start}
+.reviews-list-wrap{min-width:0}
+.reviews-page-section .section-heading{margin-bottom:42px}
+.reviews-page-section .section-heading h1{font:500 clamp(42px,6vw,64px)/1.08 var(--serif)}
+.reviews-page-section .review-form{position:sticky;top:100px}
+.reviews-page-section #loadMoreReviews{margin-top:24px}
+.reviews-count{font-size:10px;color:#a89d8b;margin-top:16px}
+.reviews-cta{padding:74px 0;background:#e7dfce}
+.reviews-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.reviews-cta h2{font:500 clamp(32px,4vw,48px)/1.1 var(--serif);color:var(--ink);margin:16px 0}
+.reviews-cta h2 em{color:#99794a}
+.reviews-cta p{color:#66685e;font-size:12px;line-height:1.8}
+@media(max-width:800px){.reviews-page-layout{grid-template-columns:1fr}.reviews-page-section .review-form{position:static}.seo-tour-grid{grid-template-columns:1fr}.reviews-cta-inner{align-items:flex-start;flex-direction:column}}

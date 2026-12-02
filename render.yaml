@@ -25,3 +25,5 @@ services:
         generateValue: true
       - key: WHATSAPP_NUMBER
         value: "201009494068"
+      - key: PUBLIC_SITE_URL
+        value: "https://k-tours.onrender.com"

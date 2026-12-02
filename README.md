@@ -145,3 +145,26 @@ The new Neon database starts with an empty schema. Existing reviews/photos from 
 - IP geolocation APIs: <https://country.is/>, <https://ipwhois.io/documentation>, <https://ipapi.co/api/>
 - Egyptian PDPC consent guidelines: <https://pdpc.gov.eg/assets/pdf-data/Guidelines/DSConsent.pdf>
 - Egyptian Personal Data Protection Law 151/2020 (Official Gazette): <https://escc.gov.eg/assets/docs/law-151-2020.pdf>
+
+
+## Booking CRM, tours and SEO pages
+
+The website now stores every tour enquiry in Neon before offering the WhatsApp hand-off. The public form collects name, email or phone, travel period, traveller count, interests, preferred language and notes. New enquiries are connected to a customer record so repeat contacts can be recognized.
+
+The protected dashboard includes:
+- **Bookings:** view requests, contact details and trip information; update each request through New, Contacted, Quotation sent, Confirmed or Cancelled.
+- **Customers:** edit contact information, language and private follow-up notes, with enquiry history.
+- **Tours:** create and edit tour pages, Arabic and English titles, descriptions, SEO titles and descriptions, publish status and URL slugs.
+- Existing reviews remain moderated. Visitors now read and submit reviews on the separate `/reviews` page; the homepage links to that page without embedding the review feed.
+
+Published tours are server-rendered at `/tours` and `/tours/<slug>`. The server also serves `/robots.txt` and a database-backed `/sitemap.xml`. Set `PUBLIC_SITE_URL` to the canonical public URL in the deployment environment.
+
+### Deployment notes
+
+- The existing Neon `DATABASE_URL`, Render service, and administrator environment variables remain in use. The application creates the new CRM/tour tables on startup and does not drop existing review, gallery or visitor records.
+- Keep the existing Render environment variables, especially `DATABASE_URL`, `ADMIN_USERNAME`, `ADMIN_PASSWORD`, `SESSION_SECRET` and `VISITOR_IP_ENCRYPTION_KEY`.
+- Render should install the new `dotenv` dependency as part of the normal build.
+- The supplied logo is deployed as `public/assets/logo.jpg`. The file was used as supplied; it includes the watermark visible in the supplied source image.
+- After deployment, test `/api/health`, submit a test enquiry, check the Bookings and Customers tabs, and open `/reviews`, `/tours`, `/robots.txt` and `/sitemap.xml`.
+
+The customer/contact information and tour enquiry details are private admin data. Do not expose the admin API or commit production secrets into the repository.

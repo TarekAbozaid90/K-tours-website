@@ -64,3 +64,12 @@ body.lang-ar .visitor-consent{flex-direction:row-reverse;text-align:right}body.l
 /* Let clicks pass through non-interactive photo overlays to the image itself. */
 .hero-shade,.exp-overlay,.destination-tag,.gallery-tile figcaption,.about-seal{pointer-events:none}
 .exp-content{pointer-events:none}.exp-content a{pointer-events:auto}
+
+
+/* Homepage link to the dedicated guest review archive */
+.reviews-cta{padding:74px 0;background:#e7dfce;color:#17231e}
+.reviews-cta-inner{display:flex;align-items:center;justify-content:space-between;gap:30px}
+.reviews-cta h2{font:500 clamp(32px,4vw,48px)/1.1 var(--serif);color:#17231e;margin:16px 0}
+.reviews-cta h2 em{color:#99794a}
+.reviews-cta p{color:#66685e;font-size:12px;line-height:1.8}
+@media(max-width:760px){.reviews-cta-inner{align-items:flex-start;flex-direction:column}}

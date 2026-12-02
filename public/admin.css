@@ -32,3 +32,21 @@
 .daily-visit span{font-size:9px;color:#c9c0ad;text-align:center;white-space:nowrap}
 @media(max-width:760px){.stats-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stats-lower{grid-template-columns:1fr}.stats-wide{grid-column:auto}}
 @media(max-width:420px){.stats-cards{grid-template-columns:1fr 1fr;gap:7px}.stat-card{padding:12px;min-height:110px}.stat-card strong{font-size:25px}.stats-daily{gap:5px}.daily-visit span{font-size:8px}}
+
+
+/* Booking CRM and tour editor panels */
+.tour-admin-form,.tour-edit-form{display:grid;gap:14px;padding:20px;margin:20px 0;background:#304039;border:1px solid rgba(202,164,94,.2);color:#e1d7c5}
+.tour-admin-form h3{font:500 21px var(--serif);color:#f0e4d0;margin:0}
+.tour-admin-form label,.tour-edit-form label{display:block;color:#d4c9b4;font-size:10px}
+.tour-admin-form input:not([type=checkbox]),.tour-admin-form textarea,.tour-edit-form input:not([type=checkbox]),.tour-edit-form textarea{display:block;width:100%;margin-top:5px;background:#243129;border:1px solid #506054;color:#f1e8d7;padding:9px;font:inherit;font-size:11px}
+.tour-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tour-admin-form .gallery-visible,.tour-edit-form .gallery-visible{display:flex;align-items:center;gap:8px}
+.tour-edit-form .admin-panel-heading{margin:0}
+.tour-edit-form .admin-panel-heading strong{font:500 18px var(--serif);color:#f1e8d7}
+.customer-edit-form{display:grid;gap:6px;min-width:210px}
+.customer-edit-form input,.customer-edit-form textarea{width:100%;background:#243129;border:1px solid #506054;color:#f1e8d7;padding:7px;font:inherit;font-size:10px}
+.customer-edit-form button{justify-self:start}
+.admin-tabs{overflow-x:auto;scrollbar-width:thin;white-space:nowrap}
+.admin-tab{flex:0 0 auto}
+.visitor-table select{max-width:145px;background:#243129;border:1px solid #506054;color:#f1e8d7;padding:7px;font:inherit;font-size:10px}
+@media(max-width:600px){.tour-form-grid{grid-template-columns:1fr}.tour-admin-form,.tour-edit-form{padding:14px}.customer-edit-form{min-width:190px}}

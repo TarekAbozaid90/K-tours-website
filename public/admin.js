@@ -37,7 +37,7 @@
   async function showDashboard() {
     loginPanel.hidden = true;
     dashboardPanel.hidden = false;
-    await Promise.all([loadStats(), loadReviews(), loadGallery(), loadVisitors()]);
+    await Promise.all([loadStats(), loadReviews(), loadGallery(), loadVisitors(), loadBookings(), loadCustomers(), loadTours()]);
   }
 
   async function loadReviews() {
@@ -99,6 +99,24 @@
     }
   }
 
+  async function loadBookings() {
+    const wrap=document.getElementById('bookingsTableWrap'); if(!wrap)return;
+    wrap.innerHTML='<p class="admin-empty">Loading enquiries…</p>';
+    try { const result=await api('/api/admin/bookings'); const rows=result.bookings||[]; const fresh=rows.filter(r=>r.status==='new').length; const counter=document.getElementById('newBookingsCount'); if(counter)counter.textContent=fresh;
+      if(!rows.length){wrap.innerHTML='<p class="admin-empty">No tour enquiries received yet.</p>';return;}
+      wrap.innerHTML=`<table class="visitor-table"><thead><tr><th>Received</th><th>Customer</th><th>Contact</th><th>Trip details</th><th>Status</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${safe(new Date(r.created_at).toLocaleString())}<br><small>KT-${safe(r.id)}</small></td><td><strong>${safe(r.name)}</strong><br>${safe(r.preferred_language||'')}</td><td>${r.email?`<a href="mailto:${safe(r.email)}">${safe(r.email)}</a><br>`:''}${r.phone?`<a href="https://wa.me/${safe(String(r.phone).replace(/\D/g,''))}" target="_blank" rel="noopener">${safe(r.phone)} · WhatsApp</a>`:'No phone'}</td><td>${safe(r.travel_period||'Flexible')} · ${safe(r.travelers)} traveller(s)<br>${safe(r.interests||'Not specified')}<br><small>${safe(r.message||'')}</small></td><td><select data-booking-status data-id="${safe(r.id)}"><option value="new" ${r.status==='new'?'selected':''}>New</option><option value="contacted" ${r.status==='contacted'?'selected':''}>Contacted</option><option value="quotation_sent" ${r.status==='quotation_sent'?'selected':''}>Quotation sent</option><option value="confirmed" ${r.status==='confirmed'?'selected':''}>Confirmed</option><option value="cancelled" ${r.status==='cancelled'?'selected':''}>Cancelled</option></select></td></tr>`).join('')}</tbody></table>`;
+    }catch(error){wrap.innerHTML=`<p class="admin-empty">${safe(error.message)}</p>`;}
+  }
+  async function loadCustomers() {
+    const wrap=document.getElementById('customersTableWrap'); if(!wrap)return;
+    wrap.innerHTML='<p class="admin-empty">Loading customers…</p>';
+    try { const result=await api('/api/admin/customers'); const rows=result.customers||[]; if(!rows.length){wrap.innerHTML='<p class="admin-empty">Customer profiles will appear after the first tour enquiry.</p>';return;}
+      wrap.innerHTML=`<table class="visitor-table"><thead><tr><th>Customer profile</th><th>Enquiry history</th><th>Last enquiry</th><th>Update customer</th></tr></thead><tbody>${rows.map(r=>`<tr><td><strong>${safe(r.name)}</strong><br><small>Customer #${safe(r.id)}</small><br>${r.email?`<a href="mailto:${safe(r.email)}">${safe(r.email)}</a>`:'No email'}<br>${r.phone?`<a href="https://wa.me/${safe(String(r.phone).replace(/\D/g,''))}" target="_blank" rel="noopener">${safe(r.phone)} · WhatsApp</a>`:'No phone'}<br>${safe(r.preferred_language||'Language not set')}</td><td>${safe(r.enquiry_count)} request(s)<br>${safe(r.interests||'No interests recorded')}</td><td>${r.last_enquiry?safe(new Date(r.last_enquiry).toLocaleDateString()):'—'}</td><td><form class="customer-edit-form" data-id="${safe(r.id)}"><input name="name" value="${safe(r.name)}" maxlength="100" required placeholder="Name"><input name="email" type="email" value="${safe(r.email||'')}" maxlength="180" placeholder="Email"><input name="phone" value="${safe(r.phone||'')}" maxlength="40" placeholder="Phone"><input name="preferred_language" value="${safe(r.preferred_language||'')}" maxlength="40" placeholder="Language"><textarea name="notes" maxlength="2000" rows="2" placeholder="Private follow-up notes">${safe(r.notes||'')}</textarea><button class="admin-quiet" type="submit">Save customer</button></form></td></tr>`).join('')}</tbody></table>`;
+    }catch(error){wrap.innerHTML=`<p class="admin-empty">${safe(error.message)}</p>`;}
+  }
+  function tourPayload(form){const d=new FormData(form);return {slug:String(d.get('slug')||'').trim(),title:String(d.get('title')||'').trim(),title_ar:String(d.get('title_ar')||'').trim(),region:String(d.get('region')||'').trim(),duration:String(d.get('duration')||'').trim(),sort_order:Number(d.get('sort_order')||0),short_description:String(d.get('short_description')||'').trim(),description:String(d.get('description')||'').trim(),meta_title:String(d.get('meta_title')||'').trim(),meta_description:String(d.get('meta_description')||'').trim(),published:form.querySelector('[name=published]').checked};}
+  async function loadTours(){const wrap=document.getElementById('toursList');if(!wrap)return;wrap.innerHTML='<p class="admin-empty">Loading tours…</p>';try{const result=await api('/api/admin/tours');const rows=result.tours||[];if(!rows.length){wrap.innerHTML='<p class="admin-empty">No tour programmes yet.</p>';return;}wrap.innerHTML=rows.map(t=>`<form class="tour-edit-form" data-id="${safe(t.id)}"><div class="admin-panel-heading"><div><strong>${safe(t.title)}</strong><p><a href="/tours/${safe(t.slug)}" target="_blank" rel="noopener">/tours/${safe(t.slug)} ↗</a></p></div><label class="gallery-visible"><input name="published" type="checkbox" ${t.published?'checked':''}> Published</label></div><div class="tour-form-grid"><label>URL slug<input name="slug" value="${safe(t.slug)}" maxlength="100" required></label><label>Title · English<input name="title" value="${safe(t.title)}" maxlength="140" required></label><label>Title · Arabic<input name="title_ar" value="${safe(t.title_ar||'')}" maxlength="140"></label><label>Region<input name="region" value="${safe(t.region||'')}" maxlength="100"></label><label>Duration<input name="duration" value="${safe(t.duration||'')}" maxlength="100"></label><label>Sort order<input name="sort_order" type="number" min="0" max="10000" value="${Number(t.sort_order)||0}"></label></div><label>Short description<textarea name="short_description" maxlength="300" rows="2" required>${safe(t.short_description)}</textarea></label><label>Full description<textarea name="description" maxlength="6000" rows="3" required>${safe(t.description)}</textarea></label><div class="tour-form-grid"><label>SEO title<input name="meta_title" value="${safe(t.meta_title||'')}" maxlength="180"></label><label>SEO description<textarea name="meta_description" maxlength="300" rows="2">${safe(t.meta_description||'')}</textarea></label></div><button class="admin-quiet" type="submit">Save tour changes</button></form>`).join('');}catch(error){wrap.innerHTML=`<p class="admin-empty">${safe(error.message)}</p>`;}}
+
   async function loadStats() {
     const cards = document.getElementById('statsCards');
     if (!cards) return;
@@ -112,6 +130,8 @@
         ['Guest reviews', r.total ?? 0, `${r.pending ?? 0} awaiting approval`],
         ['Approved reviews', r.approved ?? 0, `Average ${Number(r.average_rating || 0).toFixed(1)} / 5`],
         ['Gallery photographs', g.total ?? 0, `${g.visible ?? 0} visible on website`],
+        ['Tour enquiries', result.enquiries?.total ?? 0, `${result.enquiries?.new ?? 0} new requests`],
+        ['Customers', result.customers?.total ?? 0, `${result.tours?.published ?? 0} published tour pages`],
         ['Visits with country', v.located ?? 0, `${Math.max(0, Number(v.total || 0) - Number(v.located || 0))} country unavailable`]
       ].map(([label,value,note]) => `<article class="stat-card"><span>${safe(label)}</span><strong>${safe(value)}</strong><small>${safe(note)}</small></article>`).join('');
       renderStatBars('statsCountries', result.topCountries || []);
@@ -227,14 +247,22 @@
   document.querySelectorAll('.admin-tab').forEach(tab => tab.addEventListener('click', () => {
     document.querySelectorAll('.admin-tab').forEach(item => item.classList.toggle('active', item === tab));
     document.getElementById('statsPanel').hidden = tab.dataset.tab !== 'stats';
-    document.getElementById('reviewsPanel').hidden = tab.dataset.tab !== 'reviews';
-    document.getElementById('galleryPanel').hidden = tab.dataset.tab !== 'gallery';
-    document.getElementById('visitorsPanel').hidden = tab.dataset.tab !== 'visitors';
+    ['reviews','bookings','customers','tours','gallery','visitors'].forEach(name => { const panel=document.getElementById(`${name}Panel`); if(panel) panel.hidden=tab.dataset.tab!==name; });
     if (tab.dataset.tab === 'stats') loadStats();
     if (tab.dataset.tab === 'visitors') loadVisitors();
     if (tab.dataset.tab === 'gallery') loadGallery();
+    if (tab.dataset.tab === 'bookings') loadBookings();
+    if (tab.dataset.tab === 'customers') loadCustomers();
+    if (tab.dataset.tab === 'tours') loadTours();
   }));
 
+  document.getElementById('refreshBookings')?.addEventListener('click',loadBookings);
+  document.getElementById('refreshCustomers')?.addEventListener('click',loadCustomers);
+  document.getElementById('refreshTours')?.addEventListener('click',loadTours);
+  document.getElementById('bookingsTableWrap')?.addEventListener('change',async event=>{const select=event.target.closest('[data-booking-status]');if(!select)return;select.disabled=true;try{await api(`/api/admin/bookings/${encodeURIComponent(select.dataset.id)}`,{method:'PATCH',body:JSON.stringify({status:select.value})});await loadBookings();await loadStats();}catch(error){alert(error.message||'Could not update booking status.');}finally{select.disabled=false;}});
+  document.getElementById('tourCreateForm')?.addEventListener('submit',async event=>{event.preventDefault();const form=event.currentTarget,button=form.querySelector('button[type=submit]');button.disabled=true;try{await api('/api/admin/tours',{method:'POST',body:JSON.stringify(tourPayload(form))});form.reset();form.querySelector('[name=published]').checked=true;feedback('tourFeedback','Tour created and ready to publish.');await loadTours();await loadStats();}catch(error){feedback('tourFeedback',error.message||'Could not create tour.');}finally{button.disabled=false;}});
+  document.getElementById('customersTableWrap')?.addEventListener('submit',async event=>{const form=event.target.closest('.customer-edit-form');if(!form)return;event.preventDefault();const button=form.querySelector('button[type=submit]');const d=new FormData(form);const payload=Object.fromEntries(['name','email','phone','preferred_language','notes'].map(key=>[key,String(d.get(key)||'').trim()]));button.disabled=true;try{await api(`/api/admin/customers/${encodeURIComponent(form.dataset.id)}`,{method:'PATCH',body:JSON.stringify(payload)});feedback('customerFeedback','Customer profile updated.');await loadCustomers();}catch(error){alert(error.message||'Could not update customer.');}finally{button.disabled=false;}});
+  document.getElementById('toursList')?.addEventListener('submit',async event=>{const form=event.target.closest('.tour-edit-form');if(!form)return;event.preventDefault();const button=form.querySelector('button[type=submit]');button.disabled=true;try{await api(`/api/admin/tours/${encodeURIComponent(form.dataset.id)}`,{method:'PATCH',body:JSON.stringify(tourPayload(form))});feedback('tourFeedback','Tour updated.');await loadTours();await loadStats();}catch(error){alert(error.message||'Could not update tour.');}finally{button.disabled=false;}});
   document.addEventListener('click', async event => {
     const button = event.target.closest('button[data-action]');
     if (!button) return;

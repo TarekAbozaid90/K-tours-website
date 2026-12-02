@@ -1,0 +1,25 @@
+name: Validate K-tours
+on:
+  push:
+    branches:
+      - main
+      - feature/bookings-seo-crm-reviews-logo
+  pull_request:
+    branches:
+      - main
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Validate package metadata
+        run: node -e "JSON.parse(require('node:fs').readFileSync('package.json','utf8'))"
+      - name: Check server and browser scripts
+        run: |
+          node --check server.js
+          node --check public/app.js
+          node --check public/admin.js
+          node --check public/reviews.js
