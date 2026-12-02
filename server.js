@@ -1,5 +1,7 @@
 'use strict';
 
+require('dotenv').config();
+
 const express = require('express');
 const session = require('express-session');
 const PgSession = require('connect-pg-simple')(session);
@@ -79,6 +81,10 @@ const reviewLimiter = rateLimit({
   standardHeaders: 'draft-8',
   legacyHeaders: false,
   message: { error: 'Too many review submissions. Please try again later.' }
+});
+const bookingLimiter = rateLimit({
+  windowMs: 60 * 60 * 1000, limit: 8, standardHeaders: 'draft-8', legacyHeaders: false,
+  message: { error: 'Too many tour requests. Please try again later.' }
 });
 const visitorLimiter = rateLimit({
   windowMs: 60 * 60 * 1000,
@@ -346,6 +352,56 @@ async function ensureSchema() {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
 
+
+    CREATE TABLE IF NOT EXISTS customers (
+      id BIGSERIAL PRIMARY KEY,
+      name VARCHAR(100) NOT NULL,
+      email VARCHAR(180) NOT NULL DEFAULT '',
+      phone VARCHAR(40) NOT NULL DEFAULT '',
+      preferred_language VARCHAR(40) NOT NULL DEFAULT '',
+      source VARCHAR(50) NOT NULL DEFAULT 'website',
+      notes TEXT NOT NULL DEFAULT '',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    ALTER TABLE customers ADD COLUMN IF NOT EXISTS notes TEXT NOT NULL DEFAULT '';
+    CREATE INDEX IF NOT EXISTS customers_email_idx ON customers (LOWER(email)) WHERE email <> '';
+    CREATE INDEX IF NOT EXISTS customers_phone_idx ON customers (phone) WHERE phone <> '';
+
+    CREATE TABLE IF NOT EXISTS tour_enquiries (
+      id BIGSERIAL PRIMARY KEY,
+      customer_id BIGINT NOT NULL REFERENCES customers(id) ON DELETE RESTRICT,
+      travel_period VARCHAR(100) NOT NULL DEFAULT '',
+      travelers SMALLINT NOT NULL DEFAULT 1 CHECK (travelers BETWEEN 1 AND 30),
+      interests VARCHAR(180) NOT NULL DEFAULT '',
+      preferred_language VARCHAR(40) NOT NULL DEFAULT '',
+      message VARCHAR(1500) NOT NULL DEFAULT '',
+      status VARCHAR(24) NOT NULL DEFAULT 'new' CHECK (status IN ('new','contacted','quotation_sent','confirmed','cancelled')),
+      source VARCHAR(50) NOT NULL DEFAULT 'website',
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS tour_enquiries_created_idx ON tour_enquiries (created_at DESC);
+    CREATE INDEX IF NOT EXISTS tour_enquiries_status_idx ON tour_enquiries (status, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS tours (
+      id BIGSERIAL PRIMARY KEY,
+      slug VARCHAR(100) NOT NULL UNIQUE,
+      title VARCHAR(140) NOT NULL,
+      title_ar VARCHAR(140) NOT NULL DEFAULT '',
+      region VARCHAR(100) NOT NULL DEFAULT '',
+      short_description VARCHAR(300) NOT NULL DEFAULT '',
+      description TEXT NOT NULL DEFAULT '',
+      duration VARCHAR(100) NOT NULL DEFAULT 'Custom itinerary',
+      meta_title VARCHAR(180) NOT NULL DEFAULT '',
+      meta_description VARCHAR(300) NOT NULL DEFAULT '',
+      published BOOLEAN NOT NULL DEFAULT TRUE,
+      sort_order INTEGER NOT NULL DEFAULT 0,
+      created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+      updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+    );
+    CREATE INDEX IF NOT EXISTS tours_published_idx ON tours (published, sort_order, title);
+
     CREATE TABLE IF NOT EXISTS visitor_logs (
       id BIGSERIAL PRIMARY KEY,
       ip_encrypted TEXT NOT NULL,
@@ -369,6 +425,24 @@ async function ensureSchema() {
     CREATE INDEX IF NOT EXISTS visitor_logs_token_idx ON visitor_logs (visitor_token_hash);
   `);
   await pool.query(`DELETE FROM visitor_logs WHERE created_at < NOW() - INTERVAL '${VISITOR_RETENTION_DAYS} days'`);
+
+  // The legacy Wikimedia thumbnail host is no longer used for public gallery delivery.
+  await pool.query("UPDATE gallery SET source_url=REPLACE(source_url,'https://thumb.wikimedia.org/','https://upload.wikimedia.org/') WHERE source_url LIKE 'https://thumb.wikimedia.org/%'");
+  const tourSeeds = [
+    ['giza-pyramids','Giza Pyramids & Saqqara','أهرامات الجيزة وسقارة','Giza','Discover the Great Pyramids, the Sphinx and the Step Pyramid at Saqqara with a private guide.','Explore the Giza Plateau and its monumental pyramids, learn about the people who built them, and continue to Saqqara to see the Step Pyramid of Djoser. The route and pace can be tailored to your interests.','Full day','Giza Pyramids Private Tour | Mohamed Kataif','Explore the Giza Pyramids and Saqqara with a private Egypt tour guide.',true,1],
+    ['luxor-aswan','Luxor & Aswan Heritage','تراث الأقصر وأسوان','Upper Egypt','Explore monumental temples, royal tombs and Nubian culture along the Nile.','Build a journey through Upper Egypt with visits to the temples and sites that interest you. The itinerary can be planned across one or more days and coordinated around your travel schedule.','Custom multi-day itinerary','Luxor & Aswan Private Tours | K-tours','Plan a private guided journey through Luxor and Aswan.',true,2],
+    ['historic-cairo','Islamic & Historic Cairo','القاهرة الإسلامية والتاريخية','Cairo','Walk through historic streets, mosques, markets and the architecture of old Cairo.','Discover the layers of Cairo through its historic streets, mosques, monuments and traditional markets, with context about the people and periods that shaped the city.','Half day or full day','Islamic Cairo Private Tour | Mohamed Kataif','Explore Historic Cairo and its Islamic monuments with a local private guide.',true,3],
+    ['coptic-cairo','Coptic Cairo Heritage','القاهرة القبطية','Cairo','Discover churches, sacred landmarks and the long history of Coptic Cairo.','Explore the important sites of Coptic Cairo and understand the district within Egypt’s wider religious and cultural history. Visits are adapted to opening times and guest interests.','Half day','Coptic Cairo Tour | K-tours','Discover Coptic Cairo and its historic churches with a private Egypt guide.',true,4],
+    ['egypt-museums','Egypt Museums & Collections','متاحف ومقتنيات مصر','Cairo','Explore Egypt’s museums through the objects, stories and collections that bring history to life.','Choose the museum experience that matches your interests, from ancient Egyptian collections to art and cultural exhibitions. The tour can focus on specific eras, objects or themes.','Flexible','Egypt Museum Private Tour | Mohamed Kataif','Plan a guided Egypt museum visit with historical context.',true,5],
+    ['alexandria','Alexandria & Mediterranean Heritage','الإسكندرية وتراث البحر المتوسط','Alexandria','Discover Alexandria’s Mediterranean history, landmarks and cultural character.','Explore Alexandria through its ancient and modern heritage, coastal setting and cultural landmarks. The route can be adapted to your schedule and preferred points of interest.','Full day','Alexandria Private Tour | K-tours','Discover Alexandria and its Mediterranean history with a private guide.',true,6],
+    ['red-sea-sinai','Red Sea & Sinai','البحر الأحمر وسيناء','Red Sea & Sinai','Explore the Red Sea coast, desert landscapes and Sinai’s mountain scenery.','Plan a tailor-made experience around Egypt’s Red Sea and Sinai region, combining coastal landscapes, desert scenery and local culture according to the location and activities you prefer.','Custom itinerary','Red Sea & Sinai Tours | K-tours','Explore Egypt’s Red Sea and Sinai region with a custom travel plan.',true,7],
+    ['siwa-western-desert','Siwa & Western Desert','سيوة والصحراء الغربية','Western Desert','Discover oasis landscapes, salt lakes, palm groves and desert traditions.','Explore Siwa and the Western Desert through oasis landscapes, local culture and desert scenery. A multi-day plan can be tailored to your dates and travel style.','Custom multi-day itinerary','Siwa Oasis Tour | Mohamed Kataif','Discover Siwa Oasis and Egypt’s Western Desert with a tailor-made itinerary.',true,8]
+  ];
+  for (const tour of tourSeeds) {
+    await pool.query(`INSERT INTO tours (slug,title,title_ar,region,short_description,description,duration,meta_title,meta_description,published,sort_order)
+      VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) ON CONFLICT (slug) DO NOTHING`, tour);
+  }
+
   // Seed the original five website gallery photos only once. This prevents
   // intentionally deleted starter photos from reappearing after a restart.
   const seedCheck = await pool.query(`SELECT setting_value FROM app_settings WHERE setting_key='starter_gallery_seeded'`);
@@ -466,12 +540,15 @@ app.get('/api/health', async (req, res) => {
 
 app.get('/api/public/reviews', async (req, res, next) => {
   try {
-    const { rows } = await pool.query(`
-      SELECT r.id, r.name, r.country, r.rating, r.message, r.created_at,
+    const limit = Math.min(50, Math.max(1, Number.parseInt(req.query.limit, 10) || 24));
+    const offset = Math.max(0, Number.parseInt(req.query.offset, 10) || 0);
+    const [reviews, count] = await Promise.all([
+      pool.query(`SELECT r.id, r.name, r.country, r.rating, r.message, r.created_at,
         ARRAY(SELECT rp.id FROM review_photos rp WHERE rp.review_id = r.id ORDER BY rp.id) AS photo_ids
-      FROM reviews r WHERE r.approved = TRUE ORDER BY r.created_at DESC LIMIT 8
-    `);
-    res.json({ reviews: rows.map(publicReview) });
+        FROM reviews r WHERE r.approved = TRUE ORDER BY r.created_at DESC LIMIT $1 OFFSET $2`, [limit, offset]),
+      pool.query('SELECT COUNT(*)::int AS total FROM reviews WHERE approved=TRUE')
+    ]);
+    res.json({ reviews: reviews.rows.map(publicReview), total: count.rows[0].total, limit, offset, hasMore: offset + reviews.rows.length < count.rows[0].total });
   } catch (error) { next(error); }
 });
 
@@ -516,6 +593,45 @@ app.post('/api/public/reviews', reviewLimiter, uploader.array('photos', 2), asyn
     if (client) await client.query('ROLLBACK').catch(() => {});
     next(error);
   } finally { client?.release(); }
+});
+
+
+ // Website tour requests are stored before the visitor is sent to WhatsApp.
+app.post('/api/public/bookings', bookingLimiter, async (req, res, next) => {
+  let client;
+  try {
+    const name = String(req.body?.name || '').trim();
+    const email = String(req.body?.email || '').trim().toLowerCase();
+    const phone = String(req.body?.phone || '').trim();
+    const travelPeriod = String(req.body?.travel_period || '').trim();
+    const travelers = Number(req.body?.travelers || 1);
+    const interests = String(req.body?.interests || '').trim();
+    const language = String(req.body?.preferred_language || 'English').trim();
+    const message = String(req.body?.message || '').trim();
+    if (!name || name.length > 100) throw Object.assign(new Error('Please enter your name (maximum 100 characters).'), { status: 400 });
+    if (!email && !phone) throw Object.assign(new Error('Please provide an email address or phone number.'), { status: 400 });
+    if (email && (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 180)) throw Object.assign(new Error('Please enter a valid email address.'), { status: 400 });
+    if (phone.length > 40 || (phone && !/^[+0-9()\s.-]{6,40}$/.test(phone))) throw Object.assign(new Error('Please enter a valid phone number.'), { status: 400 });
+    if (!Number.isInteger(travelers) || travelers < 1 || travelers > 30) throw Object.assign(new Error('Travellers must be between 1 and 30.'), { status: 400 });
+    if (travelPeriod.length > 100 || interests.length > 180 || language.length > 40 || message.length > 1500) throw Object.assign(new Error('One of the request fields is too long.'), { status: 400 });
+    client = await pool.connect(); await client.query('BEGIN');
+    await client.query('SELECT pg_advisory_xact_lock(hashtext($1))', [`${email}|${phone}`]);
+    const existing = await client.query(`SELECT id FROM customers WHERE ($1 <> '' AND LOWER(email)=LOWER($1)) OR ($2 <> '' AND phone=$2) ORDER BY updated_at DESC LIMIT 1 FOR UPDATE`, [email, phone]);
+    let customerId;
+    if (existing.rowCount) {
+      customerId = existing.rows[0].id;
+      await client.query(`UPDATE customers SET name=$1,email=CASE WHEN $2<>'' THEN $2 ELSE email END,
+        phone=CASE WHEN $3<>'' THEN $3 ELSE phone END, preferred_language=$4, updated_at=NOW() WHERE id=$5`, [name,email,phone,language,customerId]);
+    } else {
+      const customer = await client.query('INSERT INTO customers (name,email,phone,preferred_language) VALUES ($1,$2,$3,$4) RETURNING id', [name,email,phone,language]);
+      customerId = customer.rows[0].id;
+    }
+    const booking = await client.query(`INSERT INTO tour_enquiries (customer_id,travel_period,travelers,interests,preferred_language,message)
+      VALUES ($1,$2,$3,$4,$5,$6) RETURNING id`, [customerId,travelPeriod,travelers,interests,language,message]);
+    await client.query('COMMIT');
+    res.status(201).json({ ok:true, booking_id:booking.rows[0].id, customer_id:customerId, status:'new' });
+  } catch (error) { if (client) await client.query('ROLLBACK').catch(()=>{}); next(error); }
+  finally { client?.release(); }
 });
 
 // Visitor logging is opt-in. If the visitor declines, no row is written to this guestbook.
@@ -615,6 +731,70 @@ app.post('/api/admin/logout', requireAdmin, (req, res, next) => {
     res.clearCookie('ktours.admin.sid', { httpOnly: true, secure: NODE_ENV === 'production', sameSite: 'strict' });
     res.json({ ok: true });
   });
+});
+
+
+app.get('/api/admin/bookings', requireAdmin, async (req, res, next) => {
+  try {
+    const { rows } = await pool.query(`SELECT e.id,e.travel_period,e.travelers,e.interests,e.preferred_language,e.message,e.status,e.created_at,e.updated_at,
+      c.id AS customer_id,c.name,c.email,c.phone FROM tour_enquiries e INNER JOIN customers c ON c.id=e.customer_id ORDER BY e.created_at DESC LIMIT 300`);
+    res.json({ bookings: rows });
+  } catch (error) { next(error); }
+});
+app.patch('/api/admin/bookings/:id', requireAdmin, async (req, res, next) => {
+  try {
+    const id=String(req.params.id), status=String(req.body?.status||'');
+    if (!/^\d{1,12}$/.test(id) || !['new','contacted','quotation_sent','confirmed','cancelled'].includes(status)) return res.status(400).json({error:'Invalid booking or status.'});
+    const result=await pool.query('UPDATE tour_enquiries SET status=$1,updated_at=NOW() WHERE id=$2',[status,id]);
+    if (!result.rowCount) return res.status(404).json({error:'Booking not found.'});
+    res.json({ok:true});
+  } catch(error){next(error);}
+});
+app.get('/api/admin/customers', requireAdmin, async (req,res,next)=>{
+  try {
+    const {rows}=await pool.query(`SELECT c.id,c.name,c.email,c.phone,c.preferred_language,c.notes,c.created_at,c.updated_at,
+      COUNT(e.id)::int AS enquiry_count, MAX(e.created_at) AS last_enquiry,
+      STRING_AGG(DISTINCT e.interests, ', ') FILTER (WHERE e.interests<>'') AS interests
+      FROM customers c LEFT JOIN tour_enquiries e ON e.customer_id=c.id
+      GROUP BY c.id ORDER BY MAX(e.created_at) DESC NULLS LAST,c.updated_at DESC LIMIT 500`);
+    res.json({customers:rows});
+  }catch(error){next(error);}
+});
+app.patch('/api/admin/customers/:id', requireAdmin, async(req,res,next)=>{
+  try {
+    const id=String(req.params.id), name=String(req.body?.name||'').trim(), email=String(req.body?.email||'').trim().toLowerCase(), phone=String(req.body?.phone||'').trim(), language=String(req.body?.preferred_language||'').trim(), notes=String(req.body?.notes||'').trim();
+    if(!/^\d{1,12}$/.test(id)) return res.status(404).json({error:'Customer not found.'});
+    if(!name||name.length>100||email.length>180||phone.length>40||language.length>40||notes.length>2000) throw Object.assign(new Error('Please check customer details and maximum field lengths.'),{status:400});
+    if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw Object.assign(new Error('Please enter a valid email address.'),{status:400});
+    if(phone&&!/^[+0-9()\s.-]{6,40}$/.test(phone)) throw Object.assign(new Error('Please enter a valid phone number.'),{status:400});
+    const result=await pool.query('UPDATE customers SET name=$1,email=$2,phone=$3,preferred_language=$4,notes=$5,updated_at=NOW() WHERE id=$6',[name,email,phone,language,notes,id]);
+    if(!result.rowCount) return res.status(404).json({error:'Customer not found.'}); res.json({ok:true});
+  }catch(error){next(error);}
+});
+app.get('/api/admin/tours', requireAdmin, async (req,res,next)=>{
+  try { const {rows}=await pool.query('SELECT * FROM tours ORDER BY sort_order,title'); res.json({tours:rows}); }
+  catch(error){next(error);}
+});
+function validateTourInput(body) {
+  const tour={slug:String(body.slug||'').trim().toLowerCase(),title:String(body.title||'').trim(),title_ar:String(body.title_ar||'').trim(),region:String(body.region||'').trim(),
+    short_description:String(body.short_description||'').trim(),description:String(body.description||'').trim(),duration:String(body.duration||'Custom itinerary').trim(),
+    meta_title:String(body.meta_title||'').trim(),meta_description:String(body.meta_description||'').trim(),published:body.published===true||body.published==='true',sort_order:Number(body.sort_order||0)};
+  if(!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(tour.slug)||tour.slug.length>100) throw Object.assign(new Error('Use a URL slug with lowercase letters, numbers and hyphens.'),{status:400});
+  if(!tour.title||tour.title.length>140||tour.title_ar.length>140||tour.region.length>100||tour.short_description.length>300||tour.description.length>6000||tour.duration.length>100||tour.meta_title.length>180||tour.meta_description.length>300||!Number.isInteger(tour.sort_order)||tour.sort_order<0||tour.sort_order>10000) throw Object.assign(new Error('Please check tour fields and their maximum lengths.'),{status:400});
+  if(!tour.meta_title) tour.meta_title=`${tour.title} | K-tours with Mohamed Kataif`;
+  if(!tour.meta_description) tour.meta_description=tour.short_description.slice(0,300);
+  return tour;
+}
+app.post('/api/admin/tours', requireAdmin, async(req,res,next)=>{
+  try { const t=validateTourInput(req.body||{}); const {rows}=await pool.query(`INSERT INTO tours (slug,title,title_ar,region,short_description,description,duration,meta_title,meta_description,published,sort_order)
+    VALUES ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11) RETURNING id`,[t.slug,t.title,t.title_ar,t.region,t.short_description,t.description,t.duration,t.meta_title,t.meta_description,t.published,t.sort_order]); res.status(201).json({ok:true,id:rows[0].id}); }
+  catch(error){if(error.code==='23505') error=Object.assign(new Error('That tour URL already exists.'),{status:409}); next(error);}
+});
+app.patch('/api/admin/tours/:id', requireAdmin, async(req,res,next)=>{
+  try { const id=String(req.params.id); if(!/^\d{1,12}$/.test(id)) return res.status(404).json({error:'Tour not found.'}); const t=validateTourInput(req.body||{});
+    const result=await pool.query(`UPDATE tours SET slug=$1,title=$2,title_ar=$3,region=$4,short_description=$5,description=$6,duration=$7,meta_title=$8,meta_description=$9,published=$10,sort_order=$11,updated_at=NOW() WHERE id=$12`,[t.slug,t.title,t.title_ar,t.region,t.short_description,t.description,t.duration,t.meta_title,t.meta_description,t.published,t.sort_order,id]);
+    if(!result.rowCount) return res.status(404).json({error:'Tour not found.'}); res.json({ok:true});
+  }catch(error){if(error.code==='23505') error=Object.assign(new Error('That tour URL already exists.'),{status:409}); next(error);}
 });
 
 app.get('/api/admin/reviews', requireAdmin, async (req, res, next) => {
@@ -760,7 +940,7 @@ app.delete('/api/admin/gallery/:id', requireAdmin, async (req, res, next) => {
 
 app.get('/api/admin/stats', requireAdmin, async (req, res, next) => {
   try {
-    const [reviews, gallery, visitors, countries, devices, dailyVisits, popularPages, referrers, browsers] = await Promise.all([
+    const [reviews, gallery, visitors, countries, devices, dailyVisits, popularPages, referrers, browsers, enquiries, customers, tours] = await Promise.all([
       pool.query(`SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE approved=TRUE)::int AS approved,
         COUNT(*) FILTER (WHERE approved=FALSE)::int AS pending,
         COALESCE(ROUND(AVG(rating) FILTER (WHERE approved=TRUE)::numeric,2),0)::float AS average_rating
@@ -793,11 +973,15 @@ app.get('/api/admin/stats', requireAdmin, async (req, res, next) => {
       pool.query(`SELECT COALESCE(NULLIF(browser,''),'Unknown') AS label, COUNT(*)::int AS total
         FROM visitor_logs WHERE created_at >= NOW() - INTERVAL '${VISITOR_RETENTION_DAYS} days'
         GROUP BY 1 ORDER BY total DESC LIMIT 6`)
+      ,pool.query(`SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE status='new')::int AS new FROM tour_enquiries`)
+      ,pool.query('SELECT COUNT(*)::int AS total FROM customers')
+      ,pool.query('SELECT COUNT(*)::int AS total, COUNT(*) FILTER (WHERE published=TRUE)::int AS published FROM tours')
     ]);
     res.json({
       reviews: reviews.rows[0], gallery: gallery.rows[0], visitors: visitors.rows[0],
       topCountries: countries.rows, devices: devices.rows, dailyVisits: dailyVisits.rows,
-      popularPages: popularPages.rows, referrers: referrers.rows, browsers: browsers.rows
+      popularPages: popularPages.rows, referrers: referrers.rows, browsers: browsers.rows,
+      enquiries: enquiries.rows[0], customers: customers.rows[0], tours: tours.rows[0]
     });
   } catch (error) { next(error); }
 });
@@ -841,6 +1025,24 @@ app.delete('/api/admin/visitors', requireAdmin, async (req, res, next) => {
     res.json({ ok: true, deleted: result.rowCount });
   } catch (error) { next(error); }
 });
+
+
+const PUBLIC_SITE_URL = String(process.env.PUBLIC_SITE_URL || 'https://k-tours.onrender.com').replace(/\/$/,'');
+function htmlEscape(value) { return String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function seoPageShell({title,description,url,body,schema}) {
+  return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="index,follow,max-image-preview:large"><title>${htmlEscape(title)}</title><meta name="description" content="${htmlEscape(description)}"><link rel="canonical" href="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:type" content="website"><meta property="og:title" content="${htmlEscape(title)}"><meta property="og:description" content="${htmlEscape(description)}"><meta property="og:url" content="${htmlEscape(PUBLIC_SITE_URL+url)}"><meta property="og:image" content="${PUBLIC_SITE_URL}/assets/gallery/group-tour-giza.jpg"><link rel="icon" href="/assets/logo.jpg" type="image/jpeg"><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/seo-pages.css">${schema?`<script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`:''}</head><body><div class="announcement"><span class="announcement-dot"></span><span>Private guided experiences across Egypt · K-tours with Mohamed Kataif</span></div><header class="site-header"><a class="brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><nav class="main-nav"><a href="/#about">About</a><a href="/tours">Tours</a><a href="/#gallery">Gallery</a><a href="/reviews">Reviews</a><a href="/#contact">Contact</a></nav><div class="header-actions"><a class="button button-gold button-small" href="/#contact">Plan your trip ↗</a></div></header><main>${body}</main><footer class="site-footer"><div class="page-wrap footer-main"><a class="brand footer-brand" href="/"><span class="brand-mark"><img src="/assets/logo.jpg" alt="K-tours"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a><p>Discover Egypt with curiosity. Leave with stories.</p><div class="footer-links"><a href="/">Home</a><a href="/tours">Tours</a><a href="/reviews">Guest reviews</a><a href="/privacy.html">Privacy</a></div></div><div class="page-wrap footer-bottom"><span>© ${new Date().getFullYear()} K-tours · Mohamed Kataif</span><a href="/#contact">Request a private tour ↗</a></div></footer></body></html>`;
+}
+app.get('/robots.txt',(req,res)=>res.type('text/plain').send(`User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /api/
+Sitemap: ${PUBLIC_SITE_URL}/sitemap.xml
+`));
+app.get('/sitemap.xml',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT slug,updated_at FROM tours WHERE published=TRUE ORDER BY sort_order');const urls=[['/',new Date().toISOString()],['/reviews',new Date().toISOString()],['/tours',new Date().toISOString()],...rows.map(r=>['/tours/'+r.slug,new Date(r.updated_at).toISOString()])];res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${urls.map(([loc,last])=>`<url><loc>${htmlEscape(PUBLIC_SITE_URL+loc)}</loc><lastmod>${last.slice(0,10)}</lastmod></url>`).join('')}</urlset>`);}catch(error){next(error);}});
+app.get('/reviews',(req,res)=>res.sendFile(path.join(PUBLIC_DIR,'reviews.html')));
+app.get('/tours',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT slug,title,region,short_description,duration FROM tours WHERE published=TRUE ORDER BY sort_order,title');const cards=rows.map(t=>`<article class="seo-tour-card"><span>${htmlEscape(t.region)}</span><h2><a href="/tours/${encodeURIComponent(t.slug)}">${htmlEscape(t.title)}</a></h2><p>${htmlEscape(t.short_description)}</p><small>${htmlEscape(t.duration)}</small><a class="button button-gold" href="/tours/${encodeURIComponent(t.slug)}">Explore this tour ↗</a></article>`).join('');const body=`<section class="section seo-hero"><div class="page-wrap"><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>PRIVATE EGYPT TOURS</div><h1>Explore Egypt with<br><em>your own local guide.</em></h1><p>Choose a starting point for your journey. Every private itinerary can be adapted to your dates, interests and pace.</p><div class="seo-tour-grid">${cards||'<p>Tour programmes will be published soon.</p>'}</div><a class="button button-gold" href="/#contact">Request a tailor-made tour ↗</a></div></section>`;res.send(seoPageShell({title:'Private Egypt Tours | K-tours with Mohamed Kataif',description:'Explore private guided tours across Egypt: Giza, Cairo, Luxor, Aswan, Alexandria, the Red Sea, Sinai and Siwa.',url:'/tours',body,schema:{'@context':'https://schema.org','@type':'ItemList',name:'Private Egypt Tours',itemListElement:rows.map((r,i)=>({'@type':'ListItem',position:i+1,name:r.title,url:PUBLIC_SITE_URL+'/tours/'+r.slug}))}}));}catch(error){next(error);}});
+app.get('/tours/:slug',async(req,res,next)=>{try{const {rows}=await pool.query('SELECT * FROM tours WHERE slug=$1 AND published=TRUE LIMIT 1',[String(req.params.slug).slice(0,100)]);if(!rows.length)return res.status(404).send('Tour not found.');const t=rows[0];const body=`<section class="section seo-hero"><div class="page-wrap"><nav class="seo-breadcrumb"><a href="/">Home</a> / <a href="/tours">Tours</a> / ${htmlEscape(t.title)}</nav><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span>${htmlEscape(t.region)}</div><h1>${htmlEscape(t.title)}</h1><p class="seo-lead">${htmlEscape(t.short_description)}</p><div class="seo-tour-content"><p>${htmlEscape(t.description).replace(/\n/g,'<br>')}</p><p><strong>Suggested duration:</strong> ${htmlEscape(t.duration)}</p></div><div class="seo-actions"><a class="button button-gold" href="/?tour=${encodeURIComponent(t.slug)}#contact">Request this tour ↗</a><a class="text-link" href="/tours">Explore other tours</a></div><p class="seo-personal">All itineraries are discussed personally and confirmed after availability, route and service details are agreed.</p></div></section>`;const schema={'@context':'https://schema.org','@type':'TouristTrip',name:t.title,description:t.short_description,touristType:'Private guided tour',provider:{'@type':'Person',name:'Mohamed Kataif',url:PUBLIC_SITE_URL}};res.send(seoPageShell({title:t.meta_title||t.title,description:t.meta_description||t.short_description,url:'/tours/'+t.slug,body,schema}));}catch(error){next(error);}});
 
 // Friendly admin URL: /admin and /admin/ resolve to the existing admin page.
 app.get(['/admin', '/admin/'], (req, res) => {
