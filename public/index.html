@@ -35,7 +35,7 @@
       <a href="#about" data-i18n="navAbout">About</a>
       <a href="#experiences" data-i18n="navExperiences">Experiences</a>
       <a href="#destinations" data-i18n="navPlaces">Destinations</a>
-      <a href="#gallery" data-i18n="navGallery">Gallery</a>
+      <a href="/moments" data-i18n="navGallery">Moments &amp; Memories</a>
       <a href="/tours">Tours</a>
       <a href="/reviews" data-i18n="navReviews">Reviews</a>
       <a href="#contact" data-i18n="navContact">Contact</a>
@@ -87,7 +87,7 @@
       <div class="page-wrap about-grid">
         <div class="about-visual">
           <div class="about-frame">
-            <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg" alt="Philae Temple on Agilkia Island in Aswan, Egypt" loading="lazy" decoding="async">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg" alt="Philae Temple on Agilkia Island in Aswan, Egypt" loading="lazy" decoding="async">
             <div class="about-seal"><img src="assets/logo.jpg" alt="K-tours emblem"><span>MOHAMED<br>KATAIF</span></div>
           </div>
           <div class="about-caption"><span class="caption-number">01</span><span data-i18n="aboutCaption">A PERSONAL CONNECTION TO EGYPT</span></div>
@@ -156,22 +156,20 @@
       <div class="page-wrap quote-inner"><span class="quote-mark">“</span><blockquote data-i18n="quote">The best way to understand a place is to listen to the stories it has been carrying for centuries.</blockquote><span class="quote-by">— MOHAMED KATAIF</span></div>
     </section>
 
-    <section class="section gallery-section" id="gallery">
-      <div class="page-wrap">
-        <div class="section-heading heading-dark gallery-heading">
-          <div><div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span><span data-i18n="galleryEyebrow">A VISUAL JOURNEY</span></div><h2 data-i18n="galleryTitle">Moments from<br><em>the journey.</em></h2></div>
-          <div class="gallery-intro"><p data-i18n="galleryIntro">A real glimpse of Egypt and the people who explored it with K-tours. More guest photographs can be added from the private dashboard.</p><span class="gallery-note" data-i18n="galleryNote">REAL PLACES · REAL GUEST MOMENTS</span></div>
+    <section class="section moments-cta-section" aria-labelledby="momentsCtaTitle">
+      <div class="page-wrap moments-cta-wrap">
+        <div class="moments-cta-copy">
+          <div class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span><span data-i18n="galleryEyebrow">A VISUAL JOURNEY</span></div>
+          <h2 id="momentsCtaTitle" data-i18n="galleryTitle">Moments &amp; Memories<br><em>from the journey.</em></h2>
+          <p data-i18n="galleryIntro">A collection of real places, shared journeys and memories made across Egypt.</p>
         </div>
-        <div class="gallery-grid" id="galleryGrid">
-          <figure class="gallery-tile gallery-tile-tall" data-default-gallery><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Muizz_Street_-_Egypt.jpg/1280px-Muizz_Street_-_Egypt.jpg" alt="Al-Muizz Street in Historic Cairo, Egypt" loading="lazy" decoding="async"><figcaption><span data-i18n="galleryCaption1">Historic Cairo</span><small>01</small></figcaption></figure>
-          <figure class="gallery-tile" data-default-gallery><img src="https://upload.wikimedia.org/wikipedia/commons/9/95/Hanging_Church_Cairo.jpg" alt="The Hanging Church in Coptic Cairo, Egypt" loading="lazy" decoding="async"><figcaption><span data-i18n="galleryCaption2">Coptic Heritage</span><small>02</small></figcaption></figure>
-          <figure class="gallery-tile" data-default-gallery><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Philae_Temple_Aswan.jpg/1280px-Philae_Temple_Aswan.jpg" alt="Philae Temple in Aswan, Egypt" loading="lazy" decoding="async"><figcaption><span data-i18n="galleryCaption3">Philae Temple · Aswan</span><small>03</small></figcaption></figure>
-          <figure class="gallery-tile" data-default-gallery><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Step_Pyramid_of_Saqqarah.jpg/1280px-Step_Pyramid_of_Saqqarah.jpg" alt="The Step Pyramid of Djoser at Saqqara, Egypt" loading="lazy" decoding="async"><figcaption><span data-i18n="galleryCaption4">Saqqara · Ancient Egypt</span><small>04</small></figcaption></figure>
-          <figure class="gallery-tile" data-default-gallery><img src="assets/gallery/group-tour-giza.jpg" alt="K-tours group of guests visiting the Giza pyramids" loading="lazy" decoding="async"><figcaption><span data-i18n="galleryCaption5">Guests & Memories · Giza</span><small>05</small></figcaption></figure>
+        <div class="moments-cta-side">
+          <span class="moments-ornament" aria-hidden="true">✳</span>
+          <p>Every photograph has its own page, with room to pause, explore and remember the place behind the moment.</p>
+          <a class="button button-gold" href="/moments">Explore Moments &amp; Memories <span>↗</span></a>
         </div>
-        <p class="gallery-admin-hint" data-i18n="galleryAdminHint">Once the site is connected to its gallery dashboard, you can add, organize and remove photos without editing the website code.</p>
       </div>
-    </section>
+    
 
     <section class="section reviews-cta" aria-labelledby="reviewsCtaTitle">
       <div class="page-wrap reviews-cta-inner"><div><div class="eyebrow"><span class="eyebrow-line"></span>GUEST EXPERIENCES</div><h2 id="reviewsCtaTitle">Real stories from<br><em>travellers in Egypt.</em></h2><p>Read guest experiences or share a few words about your journey with K-tours.</p></div><a class="button button-gold" href="/reviews">Read guest reviews ↗</a></div>
@@ -207,7 +205,7 @@
     <div class="page-wrap footer-main">
       <a class="brand footer-brand" href="#home"><span class="brand-mark"><img src="assets/logo.jpg" alt="K-tours emblem"></span><span class="brand-copy"><strong>K-TOURS</strong><small>WITH MOHAMED KATAIF</small></span></a>
       <p data-i18n="footerText">Discover Egypt with curiosity. Leave with stories.</p>
-      <div class="footer-links"><a href="#about" data-i18n="navAbout">About</a><a href="#destinations" data-i18n="navPlaces">Destinations</a><a href="/reviews" data-i18n="navReviews">Reviews</a><a href="photo-credits.html">Photo credits</a><a href="privacy.html">Privacy & visitor data</a><a href="#" id="privacySettings">Privacy choices</a><a href="admin.html" class="admin-link">Admin</a></div>
+      <div class="footer-links"><a href="#about" data-i18n="navAbout">About</a><a href="#destinations" data-i18n="navPlaces">Destinations</a><a href="/moments" data-i18n="navGallery">Moments &amp; Memories</a><a href="/reviews" data-i18n="navReviews">Reviews</a><a href="photo-credits.html">Photo credits</a><a href="privacy.html">Privacy & visitor data</a><a href="#" id="privacySettings">Privacy choices</a><a href="admin.html" class="admin-link">Admin</a></div>
     </div>
     <div class="page-wrap footer-bottom"><span>© <span id="year"></span> K-tours · Mohamed Kataif</span><span data-i18n="footerMade">Made for meaningful journeys through Egypt.</span><a href="#top" data-i18n="backTop">Back to top ↑</a></div>
   </footer>
