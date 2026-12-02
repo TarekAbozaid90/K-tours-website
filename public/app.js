@@ -85,18 +85,51 @@
   };
     loadPublicContent();
 
-  document.getElementById("contactForm").addEventListener("submit", e => {
+  const contactForm = document.getElementById("contactForm");
+  contactForm?.addEventListener("submit", async e => {
     e.preventDefault();
-    const d = new FormData(e.currentTarget);
-    const msg = [
-      "Hello Mohamed, I'd like to plan a tour with K-tours.",
-      `Name: ${d.get("name")}`,
-      `Travel date / period: ${d.get("date") || "Flexible"}`,
-      `Interests: ${d.get("interests")}`,
-      `Preferred language: ${d.get("language")}`,
-      `More details: ${d.get("message") || "Not specified"}`
-    ].join("\n");
-    window.open(`https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`, "_blank", "noopener");
+    const form = e.currentTarget, data = new FormData(form);
+    const feedback = document.getElementById("contactFeedback");
+    const submit = form.querySelector('button[type="submit"]');
+    const name = String(data.get("name") || "").trim();
+    const email = String(data.get("email") || "").trim();
+    const phone = String(data.get("phone") || "").trim();
+    if (!phone && !email) { if (feedback) feedback.textContent = lang === "ar" ? "أدخل رقم هاتف أو بريد إلكتروني للتواصل." : "Please provide a phone number or email address."; return; }
+    const request = {
+      name, email, phone,
+      travel_period: String(data.get("date") || "").trim(),
+      travelers: Number(data.get("travelers") || 1),
+      interests: String(data.get("interests") || "").trim(),
+      preferred_language: String(data.get("language") || "English").trim(),
+      message: String(data.get("message") || "").trim()
+    };
+    submit.disabled = true;
+    if (feedback) feedback.textContent = lang === "ar" ? "جارٍ حفظ طلبك..." : "Saving your request...";
+    const whatsappTab = window.open("about:blank", "_blank");
+    try {
+      const response = await fetch("/api/public/bookings", {method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},body:JSON.stringify(request)});
+      const result = await response.json().catch(()=>({}));
+      if (!response.ok) throw new Error(result.error || "Could not save your enquiry.");
+      const message = [
+        "Hello Mohamed, I have submitted a tour enquiry on K-tours.",
+        `Request reference: KT-${result.booking_id}`,
+        `Name: ${request.name}`,
+        `Email: ${request.email || "Not provided"}`,
+        `Phone / WhatsApp: ${request.phone || "Not provided"}`,
+        `Travel date / period: ${request.travel_period || "Flexible"}`,
+        `Travellers: ${request.travelers}`,
+        `Interests: ${request.interests}`,
+        `Preferred language: ${request.preferred_language}`,
+        `Details: ${request.message || "Not specified"}`
+      ].join("\n");
+      const waUrl = `https://wa.me/${waNumber}?text=${encodeURIComponent(message)}`;
+      if (whatsappTab && !whatsappTab.closed) whatsappTab.location.href = waUrl;
+      if (feedback) feedback.textContent = lang === "ar" ? `تم حفظ طلبك بنجاح. رقم الطلب KT-${result.booking_id} ويمكنك متابعة التواصل عبر واتساب.` : `Your request was saved successfully (KT-${result.booking_id}). WhatsApp should now open in a new tab.`;
+      form.reset();
+    } catch (error) {
+      if (whatsappTab && !whatsappTab.closed) whatsappTab.close();
+      if (feedback) feedback.textContent = error.message || (lang === "ar" ? "تعذر حفظ الطلب. حاول مرة أخرى." : "Could not save your request. Please try again.");
+    } finally { submit.disabled = false; }
   });
 
 
