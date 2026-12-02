@@ -177,3 +177,10 @@ The homepage no longer embeds the photo gallery. The navigation label is **Momen
 The individual photo pages include their own canonical URL, Open Graph image, title/description and ImageObject structured data. Both the collection and the individual photo pages are included in `/sitemap.xml`.
 
 The Red Sea & Sinai destination card uses a sharper Ras Mohammed coral-reef photograph from Wikimedia Commons. Its creator and CC BY-SA 4.0 attribution are recorded in `public/photo-credits.html`. The latest supplied Eye of Horus image is used for the site logo.
+
+
+## Updated brand and colour system
+
+The latest supplied full **Mohamed Kataif** wordmark is used in the public header, footer and supporting pages. A dedicated gold Eye-of-Horus crop is served as `/favicon.png` for browser tabs. The full wordmark is an optimized WebP asset at `public/assets/mohamed-kataif-logo.webp`.
+
+The site keeps its Nile-green and Egyptian-gold identity. The refinement lightens the general limestone/ivory surfaces, softens the destination and homepage invitation panels, and darkens small text on light backgrounds for better readability. Hero, contact, review and footer dark-green sections remain intentionally dark to preserve the brand's visual contrast.
