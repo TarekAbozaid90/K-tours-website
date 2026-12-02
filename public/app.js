@@ -55,31 +55,8 @@
   }));
 
   const galleryGrid = document.getElementById("galleryGrid");
-  const reviewsList = document.getElementById("reviewsList");
-  const reviewForm = document.getElementById("reviewForm");
-  const reviewFeedback = document.getElementById("reviewFeedback");
-  const selectedFilesInput = document.getElementById("reviewPhotos");
-  let chosenRating = 0;
-  let selectedFiles = [];
 
   const safeText = (value) => String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[char]));
-  const dateLabel = value => {
-    try { return new Date(value).toLocaleDateString(lang === "ar" ? "ar-EG" : "en-GB", { year:"numeric", month:"short" }); }
-    catch { return ""; }
-  };
-  const renderReviews = (items) => {
-    if (!items?.length) {
-      reviewsList.innerHTML = `<div class="empty-reviews"><span>✳</span><strong>${safeText(translations[lang].reviewsEmptyTitle)}</strong><small>${safeText(translations[lang].reviewsEmptyText)}</small></div>`;
-      return;
-    }
-    reviewsList.innerHTML = items.map(item => `
-      <article class="review-item">
-        <div class="review-item-head"><strong>${safeText(item.name)}</strong><span class="stars">${"★".repeat(Number(item.rating) || 0)}${"☆".repeat(5-(Number(item.rating)||0))}</span></div>
-        <p>${safeText(item.message)}</p>
-        <small>${safeText(item.country || "")} ${item.created_at ? "· " + dateLabel(item.created_at) : ""}</small>
-        ${(item.photo_urls || []).length ? `<div class="review-item-photos">${item.photo_urls.map(url => `<img src="${safeText(url)}" alt="Guest trip photograph" loading="lazy">`).join("")}</div>` : ""}
-      </article>`).join("");
-  };
   const renderGallery = (items) => {
     // Once the admin-managed gallery is available, it becomes the single source
     // of truth for both the original starter photographs and later uploads.
@@ -99,71 +76,14 @@
     }).join("");
   };
   const loadPublicContent = async () => {
-    const [reviewsResult, galleryResult] = await Promise.allSettled([
-      fetch("/api/public/reviews", { headers:{"Accept":"application/json"} }).then(async r => { if (!r.ok) throw new Error("Could not load reviews"); return r.json(); }),
-      fetch("/api/public/gallery", { headers:{"Accept":"application/json"} }).then(async r => { if (!r.ok) throw new Error("Could not load gallery"); return r.json(); })
-    ]);
-    if (reviewsResult.status === "fulfilled") renderReviews(reviewsResult.value.reviews || []);
-    if (galleryResult.status === "fulfilled") renderGallery(galleryResult.value.gallery || []);
-  };
-  loadPublicContent();
-
-  document.querySelectorAll(".rating-picker button").forEach(btn => btn.addEventListener("click", () => {
-    chosenRating = Number(btn.dataset.rating);
-    document.getElementById("reviewRating").value = chosenRating;
-    document.querySelectorAll(".rating-picker button").forEach(star => {
-      const active = Number(star.dataset.rating) <= chosenRating;
-      star.classList.toggle("selected", active);
-      star.textContent = active ? "★" : "☆";
-      star.setAttribute("aria-checked", String(Number(star.dataset.rating) === chosenRating));
-    });
-  }));
-
-  selectedFilesInput.addEventListener("change", () => {
-    const files = [...selectedFilesInput.files];
-    if (files.length > 2 || files.some(f => f.size > 3 * 1024 * 1024)) {
-      reviewFeedback.textContent = translations[lang].photosLimit;
-      selectedFilesInput.value = ""; selectedFiles = []; document.getElementById("photoPreviews").innerHTML = ""; return;
-    }
-    if (files.some(f => !["image/jpeg","image/png","image/webp"].includes(f.type))) {
-      reviewFeedback.textContent = translations[lang].photoType;
-      selectedFilesInput.value = ""; selectedFiles = []; document.getElementById("photoPreviews").innerHTML = ""; return;
-    }
-    selectedFiles = files;
-    document.getElementById("photoPreviews").innerHTML = "";
-    files.forEach(file => {
-      const img = document.createElement("img"); img.alt = "Selected guest photo preview";
-      const reader = new FileReader(); reader.onload = e => img.src = e.target.result; reader.readAsDataURL(file);
-      document.getElementById("photoPreviews").appendChild(img);
-    });
-    reviewFeedback.textContent = "";
-  });
-
-  reviewForm.addEventListener("submit", async e => {
-    e.preventDefault();
-    if (!chosenRating) { reviewFeedback.textContent = translations[lang].ratingRequired; return; }
-    const formData = new FormData(reviewForm);
-    const payload = new FormData();
-    payload.set("name", String(formData.get("name") || "").trim());
-    payload.set("country", String(formData.get("country") || "").trim());
-    payload.set("rating", String(chosenRating));
-    payload.set("message", String(formData.get("message") || "").trim());
-    selectedFiles.forEach(file => payload.append("photos", file, file.name));
-    const submit = reviewForm.querySelector("button[type=submit]");
-    submit.disabled = true; submit.style.opacity = ".6";
-    reviewFeedback.textContent = "";
     try {
-      const response = await fetch("/api/public/reviews", { method:"POST", body:payload, headers:{"Accept":"application/json"} });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) throw new Error(result.error || "Review submission failed.");
-      reviewFeedback.textContent = translations[lang].sentForApproval;
-      reviewForm.reset(); chosenRating = 0; selectedFiles = [];
-      document.querySelectorAll(".rating-picker button").forEach(star => { star.textContent="☆"; star.classList.remove("selected"); });
-      document.getElementById("photoPreviews").innerHTML = "";
-    } catch (err) {
-      console.error(err); reviewFeedback.textContent = translations[lang].reviewError;
-    } finally { submit.disabled = false; submit.style.opacity = "1"; }
-  });
+      const response = await fetch("/api/public/gallery", { headers:{"Accept":"application/json"} });
+      if (!response.ok) throw new Error("Could not load gallery");
+      const result = await response.json();
+      renderGallery(result.gallery || []);
+    } catch (error) { console.warn("Public gallery could not be loaded.", error); }
+  };
+    loadPublicContent();
 
   document.getElementById("contactForm").addEventListener("submit", e => {
     e.preventDefault();
