@@ -35,12 +35,31 @@
     document.body.classList.toggle("lang-ar", lang === "ar");
     document.querySelectorAll("[data-i18n]").forEach(el => {
       const key = el.dataset.i18n;
-      if (translations[lang][key]) el.innerHTML = translations[lang][key];
+      if (Object.prototype.hasOwnProperty.call(translations[lang], key)) el.innerHTML = translations[lang][key];
     });
     document.querySelectorAll(".lang-btn").forEach(btn => btn.classList.toggle("active", btn.dataset.lang === lang));
   };
   document.querySelectorAll(".lang-btn").forEach(btn => btn.addEventListener("click", () => { applyLanguage(btn.dataset.lang); renderVisitorConsent(); }));
   applyLanguage(lang);
+  async function loadSavedSiteContent() {
+    try {
+      const response = await fetch("/api/public/site-content", { cache: "no-store" });
+      if (!response.ok) return;
+      const result = await response.json();
+      for (const language of ["en", "ar"]) {
+        if (!translations[language] || !result.content || !result.content[language]) continue;
+        for (const [key, value] of Object.entries(result.content[language])) {
+          if (Object.prototype.hasOwnProperty.call(translations[language], key) && typeof value === "string") {
+            translations[language][key] = value;
+          }
+        }
+      }
+      applyLanguage(lang);
+    } catch (error) {
+      console.warn("Could not load saved website copy:", error.message);
+    }
+  }
+  loadSavedSiteContent();
   document.getElementById("year").textContent = new Date().getFullYear();
 
   const navToggle = document.getElementById("navToggle");
