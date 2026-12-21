@@ -59,3 +59,22 @@
 .admin-login{background:#35463d}
 .admin-panel,.stats-box{background:#2d3d34}
 @media(max-width:600px){.admin-top{height:78px}.admin-top .brand-mark{width:78px;height:58px;flex-basis:78px}}
+
+
+/* Quick homepage text editor */
+.site-content-toolbar{display:flex;align-items:end;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:16px;margin:18px 0;background:#304039;border:1px solid rgba(202,164,94,.22)}
+.site-content-toolbar>label{display:grid;gap:7px;min-width:min(100%,290px);font-size:10px;color:#d8cdb8}
+.site-content-toolbar select{width:100%;padding:10px;background:#243129;border:1px solid #59685d;color:#f1e8d7;font:inherit}
+.site-content-actions{display:flex;gap:8px;flex-wrap:wrap}
+.site-content-fields{display:grid;gap:13px}
+.site-text-field{padding:17px;background:#304039;border:1px solid rgba(202,164,94,.2)}
+.site-text-field h3{font:500 16px var(--serif);color:#f1e5d2;margin:0 0 12px}
+.site-text-languages{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.site-text-languages label{display:grid;gap:6px;color:#d7cbb5;font-size:10px}
+.site-text-languages textarea{width:100%;min-height:76px;resize:vertical;padding:10px;background:#243129;border:1px solid #536257;color:#f3ead9;font:inherit;font-size:11px;line-height:1.7}
+.site-text-languages textarea:focus,.site-content-toolbar select:focus{outline:1px solid #c8a15b;border-color:#c8a15b}
+.site-text-field small{display:block;margin-top:8px;color:#8e978e;font-size:8px}
+.site-content-help{font-size:10px;line-height:1.8;color:#b5b09f;margin-top:18px}
+.site-content-help code{color:#e5c789}
+.site-content-actions button:disabled{opacity:.55;cursor:wait}
+@media(max-width:700px){.site-text-languages{grid-template-columns:1fr}.site-content-actions{width:100%}.site-content-actions button{flex:1}.site-content-toolbar>label{width:100%}}
