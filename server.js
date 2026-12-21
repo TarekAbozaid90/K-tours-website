@@ -301,7 +301,7 @@ function safeReferrerHost(value) {
   try { return new URL(String(value)).hostname.slice(0, 160); } catch { return ''; }
 }
 
-const SITE_CONTENT_EDITABLE_KEYS = new Set(["announcement","navAbout","navExperiences","navPlaces","navGallery","navReviews","navContact","navCta","heroEyebrow","heroTitle","heroText","heroPrimary","heroSecondary","trustYears","trustLanguages","trustPrivate","heroSide","scroll","stripLabel","stripText","aboutEyebrow","aboutTitle","aboutLead","aboutBody","aboutCaption","credentialEducation","credentialEducationSub","credentialExperience","credentialExperienceSub","credentialLanguages","credentialLanguagesSub","aboutLink","experienceEyebrow","experienceTitle","experienceIntro","expAncient","expAncientText","expIslamic","expIslamicText","expCoptic","expCopticText","expMuseums","expMuseumsText","expCulture","expCultureText","expNature","expNatureText","placesEyebrow","placesTitle","placesIntro","tagAncient","tagPharaohs","tagIslamic","tagCoptic","tagMuseums","tagCulture","tagNature","tagOasis","placeGiza","placeGizaText","placeLuxor","placeLuxorText","placeIslamic","placeIslamicText","placeCoptic","placeCopticText","placeMuseums","placeMuseumsText","placeCulture","placeCultureText","placeNature","placeNatureText","placeOasisText","officialLabel","placesFootnote","quote","galleryEyebrow","galleryTitle","galleryIntro","contactEyebrow","contactTitle","contactIntro","contactName","contactEmail","contactPhone","contactTravelers","contactDate","contactInterests","contactLanguage","contactMessage","contactSubmit","contactLocation","footerText","footerMade","backTop"]);
+const SITE_CONTENT_EDITABLE_KEYS = new Set(["announcement","navAbout","navExperiences","navPlaces","navGallery","navReviews","navContact","navCta","heroEyebrow","heroTitle","heroText","heroPrimary","heroSecondary","trustYears","trustLanguages","trustPrivate","heroSide","scroll","stripLabel","stripText","aboutEyebrow","aboutTitle","aboutLead","aboutBody","aboutCaption","credentialEducation","credentialEducationSub","credentialExperience","credentialExperienceSub","credentialLanguages","credentialLanguagesSub","aboutLink","experienceEyebrow","experienceTitle","experienceIntro","expAncient","expAncientText","expIslamic","expIslamicText","expCoptic","expCopticText","expMuseums","expMuseumsText","expCulture","expCultureText","expNature","expNatureText","placesEyebrow","placesTitle","placesIntro","tagAncient","tagPharaohs","tagIslamic","tagCoptic","tagMuseums","tagCulture","tagNature","tagOasis","placeGiza","placeGizaText","placeLuxor","placeLuxorText","placeIslamic","placeIslamicText","placeCoptic","placeCopticText","placeMuseums","placeMuseumsText","placeCulture","placeCultureText","placeNature","placeNatureText","placeOasis","placeOasisText","officialLabel","placesFootnote","quote","galleryEyebrow","galleryTitle","galleryIntro","contactEyebrow","contactTitle","contactIntro","contactName","contactEmail","contactPhone","contactTravelers","contactDate","contactInterests","contactLanguage","contactMessage","contactSubmit","contactLocation","footerText","footerMade","backTop"]);
 function readDefaultSiteTranslations() {
   const fallback = { en: {}, ar: {} };
   try {
@@ -315,7 +315,7 @@ function readDefaultSiteTranslations() {
       const blockEnd = source.indexOf(endMarker, blockStart);
       if (blockEnd < 0) continue;
       const block = source.slice(blockStart, blockEnd);
-      const expression = /(?:^|,)\\s*([A-Za-z][A-Za-z0-9_]*):"((?:\\\\.|[^"\\\\])*)"/g;
+      const expression = /(?:^|,)\s*([A-Za-z][A-Za-z0-9_]*):"((?:\\.|[^"\\])*)"/g;
       let match;
       while ((match = expression.exec(block)) !== null) {
         if (!SITE_CONTENT_EDITABLE_KEYS.has(match[1])) continue;
@@ -328,7 +328,7 @@ function readDefaultSiteTranslations() {
   return fallback;
 }
 function sanitizeSiteCopy(value) {
-  return String(value ?? '').replace(/<[^>]*>/g, tag => /^<\\/?(?:br|em|strong)\\s*\\/?\\s*>$/i.test(tag) ? tag : '').slice(0, 1500).trim();
+  return String(value ?? '').replace(/<[^>]*>/g, tag => /^<\/?(?:br|em|strong)\s*\/?\s*>$/i.test(tag) ? tag : '').slice(0, 1500).trim();
 }
 async function getSiteContentPayload() {
   const defaults = readDefaultSiteTranslations();
