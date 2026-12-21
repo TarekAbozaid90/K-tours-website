@@ -10,6 +10,7 @@ const rateLimit = require('express-rate-limit');
 const multer = require('multer');
 const { Pool } = require('pg');
 const crypto = require('node:crypto');
+const fs = require('node:fs');
 const net = require('node:net');
 const path = require('node:path');
 
@@ -300,6 +301,52 @@ function safeReferrerHost(value) {
   try { return new URL(String(value)).hostname.slice(0, 160); } catch { return ''; }
 }
 
+const SITE_CONTENT_EDITABLE_KEYS = new Set(["announcement","navAbout","navExperiences","navPlaces","navGallery","navReviews","navContact","navCta","heroEyebrow","heroTitle","heroText","heroPrimary","heroSecondary","trustYears","trustLanguages","trustPrivate","heroSide","scroll","stripLabel","stripText","aboutEyebrow","aboutTitle","aboutLead","aboutBody","aboutCaption","credentialEducation","credentialEducationSub","credentialExperience","credentialExperienceSub","credentialLanguages","credentialLanguagesSub","aboutLink","experienceEyebrow","experienceTitle","experienceIntro","expAncient","expAncientText","expIslamic","expIslamicText","expCoptic","expCopticText","expMuseums","expMuseumsText","expCulture","expCultureText","expNature","expNatureText","placesEyebrow","placesTitle","placesIntro","tagAncient","tagPharaohs","tagIslamic","tagCoptic","tagMuseums","tagCulture","tagNature","tagOasis","placeGiza","placeGizaText","placeLuxor","placeLuxorText","placeIslamic","placeIslamicText","placeCoptic","placeCopticText","placeMuseums","placeMuseumsText","placeCulture","placeCultureText","placeNature","placeNatureText","placeOasis","placeOasisText","officialLabel","placesFootnote","quote","galleryEyebrow","galleryTitle","galleryIntro","contactEyebrow","contactTitle","contactIntro","contactName","contactEmail","contactPhone","contactTravelers","contactDate","contactInterests","contactLanguage","contactMessage","contactSubmit","contactLocation","footerText","footerMade","backTop"]);
+function readDefaultSiteTranslations() {
+  const fallback = { en: {}, ar: {} };
+  try {
+    const source = fs.readFileSync(path.join(PUBLIC_DIR, 'app.js'), 'utf8');
+    for (const language of ['en', 'ar']) {
+      const marker = language + ': {';
+      const markerIndex = source.indexOf(marker);
+      if (markerIndex < 0) continue;
+      const blockStart = markerIndex + marker.length;
+      const endMarker = language === 'en' ? '\n    },\n    ar: {' : '\n    }\n  };';
+      const blockEnd = source.indexOf(endMarker, blockStart);
+      if (blockEnd < 0) continue;
+      const block = source.slice(blockStart, blockEnd);
+      const expression = /(?:^|,)\s*([A-Za-z][A-Za-z0-9_]*):"((?:\\.|[^"\\])*)"/g;
+      let match;
+      while ((match = expression.exec(block)) !== null) {
+        if (!SITE_CONTENT_EDITABLE_KEYS.has(match[1])) continue;
+        try { fallback[language][match[1]] = JSON.parse('"' + match[2] + '"'); } catch { /* skip malformed defaults */ }
+      }
+    }
+  } catch (error) {
+    console.error('Could not read default website copy:', error.message);
+  }
+  return fallback;
+}
+function sanitizeSiteCopy(value) {
+  return String(value ?? '').replace(/<[^>]*>/g, tag => /^<\/?(?:br|em|strong)\s*\/?\s*>$/i.test(tag) ? tag : '').slice(0, 1500).trim();
+}
+async function getSiteContentPayload() {
+  const defaults = readDefaultSiteTranslations();
+  const { rows } = await pool.query("SELECT setting_value, updated_at FROM app_settings WHERE setting_key='site_content'");
+  let overrides = {};
+  if (rows[0]?.setting_value) {
+    try { overrides = JSON.parse(rows[0].setting_value) || {}; } catch { overrides = {}; }
+  }
+  const content = { en: { ...defaults.en }, ar: { ...defaults.ar } };
+  for (const language of ['en', 'ar']) {
+    const values = overrides && typeof overrides[language] === 'object' && !Array.isArray(overrides[language]) ? overrides[language] : {};
+    for (const [key, value] of Object.entries(values)) {
+      if (SITE_CONTENT_EDITABLE_KEYS.has(key) && typeof value === 'string') content[language][key] = sanitizeSiteCopy(value);
+    }
+  }
+  return { content, defaults, updatedAt: rows[0]?.updated_at || null };
+}
+
 async function ensureSchema() {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS app_settings (
@@ -564,6 +611,15 @@ app.get('/api/public/gallery', async (req, res, next) => {
   } catch (error) { next(error); }
 });
 
+
+app.get('/api/public/site-content', async (req, res, next) => {
+  try {
+    const payload = await getSiteContentPayload();
+    res.set('Cache-Control', 'no-store');
+    res.json({ content: payload.content, updatedAt: payload.updatedAt });
+  } catch (error) { next(error); }
+});
+
 app.post('/api/public/reviews', reviewLimiter, uploader.array('photos', 2), async (req, res, next) => {
   let client;
   try {
@@ -733,6 +789,35 @@ app.post('/api/admin/logout', requireAdmin, (req, res, next) => {
   });
 });
 
+
+
+app.get('/api/admin/site-content', requireAdmin, async (req, res, next) => {
+  try { res.json(await getSiteContentPayload()); }
+  catch (error) { next(error); }
+});
+app.put('/api/admin/site-content', requireAdmin, async (req, res, next) => {
+  try {
+    const incoming = req.body && req.body.content;
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) {
+      return res.status(400).json({ error: 'Website text content is invalid.' });
+    }
+    const defaults = readDefaultSiteTranslations();
+    const overrides = { en: {}, ar: {} };
+    for (const language of ['en', 'ar']) {
+      const values = incoming[language] && typeof incoming[language] === 'object' && !Array.isArray(incoming[language]) ? incoming[language] : {};
+      for (const [key, value] of Object.entries(values)) {
+        if (!SITE_CONTENT_EDITABLE_KEYS.has(key) || typeof value !== 'string') continue;
+        const clean = sanitizeSiteCopy(value);
+        if (clean !== String(defaults[language][key] ?? '')) overrides[language][key] = clean;
+      }
+    }
+    await pool.query(
+      "INSERT INTO app_settings (setting_key, setting_value, updated_at) VALUES ('site_content', $1, NOW()) ON CONFLICT (setting_key) DO UPDATE SET setting_value=EXCLUDED.setting_value, updated_at=NOW()",
+      [JSON.stringify(overrides)]
+    );
+    res.json({ ok: true, ...(await getSiteContentPayload()) });
+  } catch (error) { next(error); }
+});
 
 app.get('/api/admin/bookings', requireAdmin, async (req, res, next) => {
   try {

@@ -6,6 +6,68 @@
     const element = document.getElementById(id);
     if (element) element.textContent = message;
   };
+  const siteTextGroups = [{"id":"header","label":"القائمة والرسالة العلوية / Header","fields":[["announcement","الشريط العلوي / Announcement"],["navAbout","About link"],["navExperiences","Experiences link"],["navPlaces","Destinations link"],["navGallery","Moments & Memories link"],["navReviews","Reviews link"],["navContact","Contact link"],["navCta","Main navigation button"]]},{"id":"hero","label":"المقدمة الرئيسية / Hero","fields":[["heroEyebrow","Eyebrow"],["heroTitle","العنوان الرئيسي / Main heading"],["heroText","النص التعريفي / Intro paragraph"],["heroPrimary","زر الحجز / Main button"],["heroSecondary","زر استكشاف التجارب"],["trustYears","Years of experience"],["trustLanguages","Languages line"],["trustPrivate","Personal attention"],["heroSide","Hero side label"],["scroll","Scroll label"],["stripLabel","K-tours approach label"],["stripText","K-tours approach paragraph"]]},{"id":"about","label":"عن المرشد / About","fields":[["aboutEyebrow","Section label"],["aboutTitle","Section heading"],["aboutLead","Intro paragraph"],["aboutBody","Biography paragraph"],["aboutCaption","Photo caption"],["credentialEducation","Education credential"],["credentialEducationSub","Education detail"],["credentialExperience","Experience credential"],["credentialExperienceSub","Experience detail"],["credentialLanguages","Languages credential"],["credentialLanguagesSub","Languages detail"],["aboutLink","Call-to-action link"]]},{"id":"experiences","label":"التجارب / Experiences","fields":[["experienceEyebrow","Section label"],["experienceTitle","Section heading"],["experienceIntro","Section introduction"],["expAncient","Ancient Egypt title"],["expAncientText","Ancient Egypt description"],["expIslamic","Islamic Cairo title"],["expIslamicText","Islamic Cairo description"],["expCoptic","Coptic Cairo title"],["expCopticText","Coptic Cairo description"],["expMuseums","Museums title"],["expMuseumsText","Museums description"],["expCulture","Culture & Nile title"],["expCultureText","Culture & Nile description"],["expNature","Red Sea & nature title"],["expNatureText","Red Sea & nature description"]]},{"id":"destinations","label":"الوجهات / Destinations","fields":[["placesEyebrow","Section label"],["placesTitle","Section heading"],["placesIntro","Section introduction"],["tagAncient","Ancient Egypt tag"],["tagPharaohs","Luxor & Aswan tag"],["tagIslamic","Islamic heritage tag"],["tagCoptic","Coptic heritage tag"],["tagMuseums","Museums tag"],["tagCulture","Culture tag"],["tagNature","Nature tag"],["tagOasis","Oasis tag"],["placeGiza","Giza & Saqqara title"],["placeGizaText","Giza & Saqqara description"],["placeLuxor","Luxor & Aswan title"],["placeLuxorText","Luxor & Aswan description"],["placeIslamic","Historic Cairo title"],["placeIslamicText","Historic Cairo description"],["placeCoptic","Coptic Cairo title"],["placeCopticText","Coptic Cairo description"],["placeMuseums","Museums title"],["placeMuseumsText","Museums description"],["placeCulture","Alexandria & beyond title"],["placeCultureText","Alexandria description"],["placeNature","Red Sea & Sinai title"],["placeNatureText","Red Sea description"],["placeOasis","Siwa & Western Desert title"],["placeOasisText","Siwa description"],["officialLabel","Official resources label"],["placesFootnote","Destinations closing text"],["quote","Featured quote"]]},{"id":"moments","label":"Moments & Memories","fields":[["galleryEyebrow","Gallery section label"],["galleryTitle","Gallery heading"],["galleryIntro","Gallery introduction"]]},{"id":"contact","label":"التواصل والفوتر / Contact & Footer","fields":[["contactEyebrow","Section label"],["contactTitle","Contact heading"],["contactIntro","Contact introduction"],["contactName","Name field label"],["contactEmail","Email field label"],["contactPhone","Phone field label"],["contactTravelers","Travellers field label"],["contactDate","Travel date field label"],["contactInterests","Interests field label"],["contactLanguage","Language field label"],["contactMessage","Message field label"],["contactSubmit","Submit button"],["contactLocation","Location label"],["footerText","Footer introduction"],["footerMade","Footer closing line"],["backTop","Back to top link"]]}];
+  let siteContentState = null;
+  function renderSiteContentFields() {
+    const wrap = document.getElementById('siteContentFields');
+    if (!wrap || !siteContentState) return;
+    const sectionId = document.getElementById('siteContentSection')?.value || siteTextGroups[0].id;
+    const group = siteTextGroups.find(item => item.id === sectionId) || siteTextGroups[0];
+    wrap.innerHTML = group.fields.map(field => {
+      const key = field[0], label = field[1];
+      const en = siteContentState.content.en?.[key] ?? siteContentState.defaults.en?.[key] ?? '';
+      const ar = siteContentState.content.ar?.[key] ?? siteContentState.defaults.ar?.[key] ?? '';
+      return '<article class="site-text-field"><h3>' + safe(label) + '</h3><div class="site-text-languages">' +
+        '<label>English<textarea data-site-copy data-language="en" data-key="' + safe(key) + '" maxlength="1500" rows="3">' + safe(en) + '</textarea></label>' +
+        '<label>العربية<textarea data-site-copy data-language="ar" data-key="' + safe(key) + '" maxlength="1500" rows="3" dir="auto">' + safe(ar) + '</textarea></label>' +
+        '</div><small>Text key: ' + safe(key) + '</small></article>';
+    }).join('');
+  }
+  async function loadSiteContent() {
+    const wrap = document.getElementById('siteContentFields');
+    if (wrap) wrap.innerHTML = '<p class="admin-empty">Loading homepage text…</p>';
+    try {
+      const result = await api('/api/admin/site-content');
+      siteContentState = {
+        content: result.content || { en: {}, ar: {} },
+        defaults: result.defaults || { en: {}, ar: {} },
+        updatedAt: result.updatedAt || null
+      };
+      renderSiteContentFields();
+      if (siteContentState.updatedAt) feedback('siteContentFeedback', 'Last saved: ' + new Date(siteContentState.updatedAt).toLocaleString());
+      else feedback('siteContentFeedback', 'Showing the original website text. Edit any field, then save all changes.');
+    } catch (error) {
+      if (wrap) wrap.innerHTML = '<p class="admin-empty">' + safe(error.message) + '</p>';
+    }
+  }
+  async function saveSiteContent() {
+    if (!siteContentState) return;
+    const button = document.getElementById('saveSiteContent');
+    button.disabled = true;
+    const overrides = { en: {}, ar: {} };
+    for (const group of siteTextGroups) {
+      for (const field of group.fields) {
+        const key = field[0];
+        for (const language of ['en', 'ar']) {
+          const value = String(siteContentState.content[language]?.[key] ?? '');
+          const original = String(siteContentState.defaults[language]?.[key] ?? '');
+          if (value !== original) overrides[language][key] = value;
+        }
+      }
+    }
+    try {
+      const result = await api('/api/admin/site-content', { method: 'PUT', body: JSON.stringify({ content: overrides }) });
+      siteContentState.content = result.content || siteContentState.content;
+      siteContentState.defaults = result.defaults || siteContentState.defaults;
+      siteContentState.updatedAt = result.updatedAt || null;
+      renderSiteContentFields();
+      feedback('siteContentFeedback', 'Saved successfully. Refresh the public website to view the changes.');
+    } catch (error) {
+      feedback('siteContentFeedback', error.message || 'Could not save website text.');
+    } finally {
+      button.disabled = false;
+    }
+  }
   function countryLabel(row) {
     if (row.country) return row.country;
     const code = String(row.country_code || '').trim().toUpperCase();
@@ -37,7 +99,7 @@
   async function showDashboard() {
     loginPanel.hidden = true;
     dashboardPanel.hidden = false;
-    await Promise.all([loadStats(), loadReviews(), loadGallery(), loadVisitors(), loadBookings(), loadCustomers(), loadTours()]);
+    await Promise.all([loadStats(), loadReviews(), loadGallery(), loadVisitors(), loadBookings(), loadCustomers(), loadTours(), loadSiteContent()]);
   }
 
   async function loadReviews() {
@@ -247,15 +309,40 @@
   document.querySelectorAll('.admin-tab').forEach(tab => tab.addEventListener('click', () => {
     document.querySelectorAll('.admin-tab').forEach(item => item.classList.toggle('active', item === tab));
     document.getElementById('statsPanel').hidden = tab.dataset.tab !== 'stats';
-    ['reviews','bookings','customers','tours','gallery','visitors'].forEach(name => { const panel=document.getElementById(`${name}Panel`); if(panel) panel.hidden=tab.dataset.tab!==name; });
+    ['reviews','bookings','customers','tours','gallery','visitors','content'].forEach(name => { const panel=document.getElementById(`${name}Panel`); if(panel) panel.hidden=tab.dataset.tab!==name; });
     if (tab.dataset.tab === 'stats') loadStats();
     if (tab.dataset.tab === 'visitors') loadVisitors();
     if (tab.dataset.tab === 'gallery') loadGallery();
     if (tab.dataset.tab === 'bookings') loadBookings();
     if (tab.dataset.tab === 'customers') loadCustomers();
     if (tab.dataset.tab === 'tours') loadTours();
+    if (tab.dataset.tab === 'content') loadSiteContent();
   }));
 
+  document.getElementById('siteContentFields')?.addEventListener('input', event => {
+    const field = event.target.closest('[data-site-copy]');
+    if (!field || !siteContentState) return;
+    const language = field.dataset.language, key = field.dataset.key;
+    if (!siteContentState.content[language]) siteContentState.content[language] = {};
+    siteContentState.content[language][key] = field.value;
+  });
+  document.getElementById('siteContentSection')?.addEventListener('change', renderSiteContentFields);
+  document.getElementById('refreshSiteContent')?.addEventListener('click', loadSiteContent);
+  document.getElementById('saveSiteContent')?.addEventListener('click', saveSiteContent);
+  document.getElementById('resetSiteContentSection')?.addEventListener('click', () => {
+    if (!siteContentState || !confirm('Restore the selected section to its original wording? Save to publish the reset.')) return;
+    const group = siteTextGroups.find(item => item.id === document.getElementById('siteContentSection')?.value);
+    if (!group) return;
+    for (const field of group.fields) {
+      const key = field[0];
+      for (const language of ['en', 'ar']) {
+        if (!siteContentState.content[language]) siteContentState.content[language] = {};
+        siteContentState.content[language][key] = siteContentState.defaults[language]?.[key] ?? '';
+      }
+    }
+    renderSiteContentFields();
+    feedback('siteContentFeedback', 'Original wording restored in the editor. Click Save all text changes to publish it.');
+  });
   document.getElementById('refreshBookings')?.addEventListener('click',loadBookings);
   document.getElementById('refreshCustomers')?.addEventListener('click',loadCustomers);
   document.getElementById('refreshTours')?.addEventListener('click',loadTours);
